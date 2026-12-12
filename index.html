@@ -1248,6 +1248,34 @@ body{
   box-shadow:0 24px 60px rgba(190,120,130,.16);
 }
 .login-card .eyebrow{color:#d47d90}
+
+/* 🎵 공부 BGM 버튼 & 🎄 1회 업데이트 안내 팝업 */
+.pill-btn.bgm-on{
+  background:linear-gradient(135deg,#ffe5ec,#fff3d9); border-color:#f2b6c4; color:#a8425b;
+  box-shadow:0 3px 10px rgba(235,122,149,.22);
+}
+.xmas-update-backdrop{
+  position:fixed; inset:0; z-index:9990; background:rgba(74,59,54,.36); backdrop-filter:blur(4px);
+  display:grid; place-items:center; padding:18px;
+}
+.xmas-update-modal{
+  width:100%; max-width:410px; background:#fffdf9; border:2px solid #f4cfd7; border-radius:26px;
+  padding:22px 20px 18px; box-shadow:0 24px 60px rgba(150,90,100,.24); animation:pop .25s ease;
+}
+.xmas-update-head{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+.xmas-update-head .ico{
+  width:42px; height:42px; border-radius:15px; display:grid; place-items:center; font-size:22px; flex:0 0 auto;
+  background:linear-gradient(135deg,#ffe2ea,#e2f5e8); box-shadow:inset 0 0 0 1.5px #fff;
+}
+.xmas-update-head h3{font-size:16.5px; font-weight:900; color:#4a3b36; line-height:1.3}
+.xmas-update-head p{font-size:11.5px; color:#9e8881; margin-top:2px}
+.xmas-update-list{
+  background:#fff6f8; border:1px solid #f5dfe4; border-radius:16px; padding:12px 13px;
+  display:flex; flex-direction:column; gap:8px; font-size:13px; color:#4a3b36; line-height:1.5;
+}
+.xmas-update-list div{display:flex; align-items:flex-start; gap:7px}
+.xmas-update-foot{margin-top:14px; display:flex; flex-direction:column; gap:7px; text-align:center}
+.xmas-update-foot small{font-size:11px; color:#9e8881}
 </style>
 </head>
 <body>
@@ -1297,6 +1325,7 @@ body{
       <button class="pill-btn notice-hist" id="noticeHistoryBtn" aria-label="공지 내역 열기" title="지난 가족 공지를 모두 모아 봐요"><span aria-hidden="true">📋</span> 공지 내역<span class="nh-dot" aria-hidden="true"></span></button>
       <button class="pill-btn" id="ledgerBtn">📊 적립 내역</button>
       <button class="pill-btn study-timer-btn" id="studyTimerBtn" aria-label="공부 타이머 열기" title="공부한 시간을 스탑워치·타이머로 재고 기록해요">⏱️ 공부 타이머</button>
+      <button class="pill-btn" id="bgmBtn" aria-pressed="false" aria-label="공부 크리스마스 음악 켜기/끄기" title="공부할 때 듣기 좋은 잔잔한 크리스마스 피아노 BGM">🎵 공부 음악 꺼짐</button>
       <a class="btn-chip pill-btn drive-audio-btn" id="driveAudioBtn" href="https://drive.google.com/drive/mobile/folders/1eYl7tKheYg6qFe1nndDyNE4ul9sWdA73?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="영어학원 음원 폴더 열기" title="영어학원 음원을 들을 수 있는 드라이브 폴더를 새 창으로 열어요">🎧 영어학원 음원</a>
       <button class="pill-btn" id="shopJumpBtn">🎁 보너스 상점</button>
       <button class="pill-btn" id="adminBtn">🔒 설정 잠금</button>
@@ -5664,6 +5693,92 @@ setInterval(tick, 1000);
 resetIdle();
 renderAdmin();
 renderAll();
+</script>
+<audio id="xmasAudio" preload="none"></audio>
+<div id="xmasUpdateModal" class="xmas-update-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="xmasUpdateTitle">
+  <div class="xmas-update-modal">
+    <div class="xmas-update-head">
+      <div class="ico">🎄</div>
+      <div>
+        <h3 id="xmasUpdateTitle">크리스마스 업데이트 안내</h3>
+        <p>이 기기에서 처음 로그인할 때 한 번만 보여드려요</p>
+      </div>
+    </div>
+    <div class="xmas-update-list">
+      <div><span>❄️</span><span><b>치이카와 크리스마스 테마</b>가 적용됐어요! 몽글몽글 내리는 눈이랑 꼬마전구를 구경해 보세요.</span></div>
+      <div><span>🎹</span><span>상단바 <b>🎵 공부 음악</b> 버튼을 누르면 아이들이 공부할 때 듣기 좋은 잔잔한 크리스마스 연주곡 3곡이 번갈아 계속 재생돼요.</span></div>
+      <div><span>🛡️</span><span>기존 가족 포인트·달력·채팅 기록은 모두 그대로 안전하게 유지돼요!</span></div>
+    </div>
+    <div class="xmas-update-foot">
+      <button class="btn primary" id="xmasUpdateOkBtn">확인했어요! 🎅</button>
+      <small>확인을 누르면 이 기기에서는 다시 뜨지 않아요</small>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const audio = document.getElementById('xmasAudio');
+  const bgmBtn = document.getElementById('bgmBtn');
+  if (audio && bgmBtn) {
+    const tracks = ['xmas-study.mp3', 'xmas-study-2.mp3', 'xmas-study-3.mp3'];
+    let trackIdx = 0;
+    audio.volume = 0.45;
+    audio.src = tracks[0];
+    let playing = false;
+    function syncBgmUi() {
+      bgmBtn.classList.toggle('bgm-on', playing);
+      bgmBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      bgmBtn.textContent = playing ? `🎵 공부 음악 (${trackIdx + 1}/3)` : '🎵 공부 음악 꺼짐';
+    }
+    audio.addEventListener('ended', () => {
+      if (!playing) return;
+      trackIdx = (trackIdx + 1) % tracks.length;
+      audio.src = tracks[trackIdx];
+      audio.play().catch(() => {});
+      syncBgmUi();
+    });
+    bgmBtn.addEventListener('click', async () => {
+      if (!playing) {
+        try {
+          if (!audio.src) audio.src = tracks[trackIdx];
+          await audio.play();
+          playing = true;
+        } catch (err) {
+          playing = false;
+        }
+      } else {
+        audio.pause();
+        playing = false;
+      }
+      syncBgmUi();
+    });
+  }
+
+  const KEY = 'fq_xmas_update_seen_v28';
+  const appView = document.getElementById('appView');
+  const modal = document.getElementById('xmasUpdateModal');
+  const okBtn = document.getElementById('xmasUpdateOkBtn');
+  function maybeShowUpdateNotice() {
+    if (!appView || !modal) return;
+    if (appView.classList.contains('hidden')) return;
+    try {
+      if (localStorage.getItem(KEY) === '1') return;
+    } catch (_) {}
+    modal.classList.remove('hidden');
+  }
+  function closeUpdateNotice() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    try { localStorage.setItem(KEY, '1'); } catch (_) {}
+  }
+  if (okBtn) okBtn.addEventListener('click', closeUpdateNotice);
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeUpdateNotice(); });
+  if (appView) {
+    const obs = new MutationObserver(maybeShowUpdateNotice);
+    obs.observe(appView, { attributes: true, attributeFilter: ['class'] });
+    maybeShowUpdateNotice();
+  }
+})();
 </script>
 </body>
 </html>
