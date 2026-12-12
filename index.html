@@ -1180,43 +1180,48 @@ body{
   50%{opacity:.55; transform:scale(.86)}
 }
 
-/* 🎅 상단바 & 브랜드 */
+/* 🎅 상단바 & 브랜드 (치이카와풍 갈색선 + 볼터치) */
 .topbar{
   background:linear-gradient(#fff8f5 74%, rgba(255,248,245,0));
 }
 .brand-mark{
-  position:relative; border-radius:18px;
-  background:linear-gradient(135deg,#ffe2ea,#e2f5e8);
-  box-shadow:inset 0 0 0 2px #fff, 0 5px 14px rgba(235,122,149,.22);
+  position:relative; border-radius:18px; padding:4px;
+  background:linear-gradient(135deg,#ffe5ec,#e6f6ec);
+  border:2px solid #6b4c3e;
+  box-shadow:0 4px 0 #f2cfd6, 0 6px 14px rgba(107,76,62,.12);
 }
+.brand-mark svg{width:100%; height:100%; display:block}
 .brand-mark::after{
-  content:"🎅"; position:absolute; top:-7px; right:-6px; font-size:14px; line-height:1;
+  content:"🎄"; position:absolute; top:-8px; right:-8px; font-size:14px; line-height:1;
   filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));
 }
+.brand h1{color:#593e32}
 .brand h1::after{content:" 🎄"; font-size:.9em}
 .pill-btn{
-  border-color:#f4dce1; background:rgba(255,255,255,.94); border-radius:14px;
-  box-shadow:0 2px 6px rgba(185,120,130,.06);
+  border:1.5px solid #edd2d7; background:rgba(255,255,255,.95); border-radius:14px; color:#593e32;
+  box-shadow:0 2px 0 #f4dfe3, 0 3px 8px rgba(185,120,130,.06);
 }
-.pill-btn:hover{background:#fff4f6; border-color:#f0c2cc}
+.pill-btn:hover{background:#fff4f6; border-color:#e5b2be}
 
-/* 🎁 몽글몽글 카드 & 버튼 */
+/* 🎁 몽글몽글 치이카와풍 카드 & 버튼 */
 .card{
-  background:rgba(255,253,250,.94); border:1.5px solid #f5dfe4; border-radius:24px;
-  box-shadow:0 12px 30px rgba(190,125,135,.09), inset 0 0 0 1px rgba(255,255,255,.8);
+  background:rgba(255,253,250,.96); border:2px solid #eed4d9; border-radius:26px;
+  box-shadow:0 5px 0 #f5e1e5, 0 12px 28px rgba(160,110,115,.09);
 }
-.btn{border-radius:14px; border-color:#f2d7dd}
+.btn{border-radius:15px; border:1.5px solid #edd0d6; color:#593e32}
 .btn.primary{
-  background:linear-gradient(135deg,#f37d94,#e05d77); border-color:transparent; color:#fff;
-  box-shadow:0 4px 12px rgba(224,93,119,.24);
+  background:linear-gradient(135deg,#f47f96,#e25f7a); border:2px solid #6b4c3e; color:#fff;
+  box-shadow:0 3px 0 #c94b66, 0 6px 14px rgba(224,93,119,.24);
 }
-.btn.primary:hover{box-shadow:0 7px 18px rgba(224,93,119,.32)}
-.btn.soft{background:#ffedf1; border-color:#f8cfd9; color:#a84960}
-.count{background:#ffedf1; color:#a8556a}
+.btn.primary:hover{box-shadow:0 4px 0 #c94b66, 0 8px 18px rgba(224,93,119,.32)}
+.btn.soft{background:#ffedf1; border-color:#f6c8d3; color:#9e4258}
+.count{background:#ffedf1; color:#9e4a60; border:1px solid #f7d5dd}
 .allclear{
-  background:linear-gradient(135deg,#ffe59e,#ffc978); color:#7d4d12;
+  background:linear-gradient(135deg,#ffe59e,#ffc978); color:#6b4110; border:1.5px solid #d9a145;
   box-shadow:0 3px 10px rgba(240,194,101,.4);
 }
+.login-art{display:flex; justify-content:center; margin-bottom:6px}
+.login-art svg{width:176px; height:86px; display:block}
 
 /* 🎀 공지 배너 */
 .notice-banner{
@@ -1276,6 +1281,26 @@ body{
 .xmas-update-list div{display:flex; align-items:flex-start; gap:7px}
 .xmas-update-foot{margin-top:14px; display:flex; flex-direction:column; gap:7px; text-align:center}
 .xmas-update-foot small{font-size:11px; color:#9e8881}
+
+/* 🎉 퀘스트 완료 랜덤 치이카와풍 캐릭터 팝업 */
+.xmas-pop-wrap{
+  position:fixed; bottom:24px; z-index:10000; pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  animation:xmasMascotPop 1.65s cubic-bezier(.22,1,.36,1) forwards;
+}
+.xmas-pop-bubble{
+  background:#fffdf9; border:2px solid #593e32; border-radius:16px; padding:4px 11px;
+  font-size:12.5px; font-weight:900; color:#593e32; white-space:nowrap;
+  box-shadow:0 3px 0 #f4cfd7, 0 6px 14px rgba(89,62,50,.14);
+}
+.xmas-pop-wrap svg{width:96px; height:96px; filter:drop-shadow(0 6px 12px rgba(89,62,50,.18))}
+@keyframes xmasMascotPop{
+  0%{opacity:0; transform:translate(-50%, 60px) scale(.55) rotate(-6deg)}
+  18%{opacity:1; transform:translate(-50%, -14px) scale(1.08) rotate(3deg)}
+  30%{transform:translate(-50%, 0) scale(1) rotate(0deg)}
+  75%{opacity:1; transform:translate(-50%, -6px) scale(1) rotate(0deg)}
+  100%{opacity:0; transform:translate(-50%, -34px) scale(.88) rotate(4deg)}
+}
 </style>
 </head>
 <body>
@@ -1293,7 +1318,68 @@ body{
 <!-- ================= 로그인 ================= -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-    <div class="login-art">🎄🐰❄️🐿️🎁</div>
+    <div class="login-art" aria-hidden="true">
+      <svg viewBox="0 0 210 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 왼쪽: 치이카와풍 산타 아기토끼(나연) -->
+        <g stroke="#593e32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="44" cy="24" rx="7" ry="15" transform="rotate(-10 44 24)" fill="#fff6da"/>
+          <ellipse cx="70" cy="24" rx="7" ry="15" transform="rotate(10 70 24)" fill="#fff6da"/>
+          <ellipse cx="44" cy="25" rx="3.2" ry="9" transform="rotate(-10 44 25)" fill="#ffb7c5" stroke="none"/>
+          <ellipse cx="70" cy="25" rx="3.2" ry="9" transform="rotate(10 70 25)" fill="#ffb7c5" stroke="none"/>
+          <path d="M27 64 C27 42 40 34 57 34 C74 34 87 42 87 64 C87 80 76 89 57 89 C38 89 27 80 27 64 Z" fill="#fff9e8"/>
+          <!-- 산타 모자 -->
+          <path d="M40 37 C44 19 67 17 75 34 Z" fill="#f06b82"/>
+          <circle cx="77" cy="28" r="5" fill="#fff"/>
+          <rect x="37" y="33" width="39" height="8" rx="4" fill="#fff"/>
+          <!-- 손발 -->
+          <path d="M29 66 C22 64 21 71 28 73" fill="#fff9e8"/>
+          <path d="M85 66 C92 64 93 71 86 73" fill="#fff9e8"/>
+          <ellipse cx="47" cy="90" rx="5" ry="3.5" fill="#fff9e8"/>
+          <ellipse cx="67" cy="90" rx="5" ry="3.5" fill="#fff9e8"/>
+        </g>
+        <!-- 토끼 눈·볼·입 -->
+        <circle cx="46" cy="57" r="4" fill="#593e32"/><circle cx="44.7" cy="55.5" r="1.5" fill="#fff"/>
+        <circle cx="68" cy="57" r="4" fill="#593e32"/><circle cx="66.7" cy="55.5" r="1.5" fill="#fff"/>
+        <ellipse cx="37" cy="64" rx="5.5" ry="3.5" fill="#ffb3c1"/>
+        <ellipse cx="77" cy="64" rx="5.5" ry="3.5" fill="#ffb3c1"/>
+        <path d="M53 62 Q55 65 57 62 Q59 65 61 62" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M55 63.5 Q57 68 59 63.5 Z" fill="#f06b82"/>
+
+        <!-- 가운데 미니 크리스마스 트리 -->
+        <g stroke="#593e32" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="101" y="76" width="8" height="10" rx="2" fill="#c98f6b"/>
+          <path d="M105 38 L88 60 L96 60 L85 77 L125 77 L114 60 L122 60 Z" fill="#82c997"/>
+          <polygon points="105,27 107.5,33 114,33 109,37 111,43 105,39.5 99,43 101,37 96,33 102.5,33" fill="#ffd966"/>
+        </g>
+        <circle cx="101" cy="56" r="2.6" fill="#ff7c96"/><circle cx="111" cy="67" r="2.6" fill="#ffd966"/><circle cx="96" cy="70" r="2.6" fill="#fff"/>
+
+        <!-- 오른쪽: 모몽가풍 다람쥐(가빈) -->
+        <g stroke="#593e32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 복슬복슬 꼬리 -->
+          <path d="M174 75 C195 72 200 44 184 36 C173 31 167 42 170 52" fill="#d9f0ff"/>
+          <!-- 귀 -->
+          <circle cx="136" cy="40" r="8" fill="#fff"/>
+          <circle cx="168" cy="40" r="8" fill="#fff"/>
+          <circle cx="136" cy="40" r="4" fill="#cde8fb" stroke="none"/>
+          <circle cx="168" cy="40" r="4" fill="#cde8fb" stroke="none"/>
+          <!-- 몸통 -->
+          <path d="M124 64 C124 44 137 36 152 36 C167 36 180 44 180 64 C180 80 169 89 152 89 C135 89 124 80 124 64 Z" fill="#fff"/>
+          <!-- 파자마 모자/트리 리본 -->
+          <path d="M137 38 C142 22 162 22 167 38 Z" fill="#76c490"/>
+          <circle cx="152" cy="24" r="4.5" fill="#ffd966"/>
+          <rect x="135" y="34" width="34" height="7" rx="3.5" fill="#fff"/>
+          <path d="M126 66 C119 64 118 71 125 73" fill="#fff"/>
+          <path d="M178 66 C185 64 186 71 179 73" fill="#fff"/>
+          <ellipse cx="142" cy="90" rx="5" ry="3.5" fill="#fff"/>
+          <ellipse cx="162" cy="90" rx="5" ry="3.5" fill="#fff"/>
+        </g>
+        <circle cx="141" cy="57" r="4" fill="#593e32"/><circle cx="139.7" cy="55.5" r="1.5" fill="#fff"/>
+        <circle cx="163" cy="57" r="4" fill="#593e32"/><circle cx="161.7" cy="55.5" r="1.5" fill="#fff"/>
+        <ellipse cx="132" cy="64" rx="5.5" ry="3.5" fill="#ffb3c1"/>
+        <ellipse cx="172" cy="64" rx="5.5" ry="3.5" fill="#ffb3c1"/>
+        <path d="M148 62 Q150 65 152 62 Q154 65 156 62" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
     <p class="eyebrow">OUR FAMILY QUEST</p>
     <h1>나연이 가빈이네<br>가족 대시보드</h1>
     <p class="sub">태블릿과 아이패드에서 같은 계정으로 로그인하면<br>가족 기록이 함께 보여요 ✨</p>
@@ -1311,7 +1397,23 @@ body{
 <div id="appView" class="wrap hidden">
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">🐰🐿️</div>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#593e32" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="18" cy="11" rx="3.8" ry="8" transform="rotate(-10 18 11)" fill="#fff7dd"/>
+            <ellipse cx="30" cy="11" rx="3.8" ry="8" transform="rotate(10 30 11)" fill="#fff7dd"/>
+            <circle cx="24" cy="27" r="14" fill="#fffaf0"/>
+            <path d="M15 17 C18 7 30 7 33 17 Z" fill="#f06b82"/>
+            <rect x="13" y="15" width="22" height="5" rx="2.5" fill="#fff"/>
+            <circle cx="33" cy="11" r="3" fill="#fff"/>
+          </g>
+          <circle cx="19" cy="27" r="2.4" fill="#593e32"/><circle cx="18.3" cy="26.2" r=".9" fill="#fff"/>
+          <circle cx="29" cy="27" r="2.4" fill="#593e32"/><circle cx="28.3" cy="26.2" r=".9" fill="#fff"/>
+          <ellipse cx="14.5" cy="31" rx="3" ry="2" fill="#ffb3c1"/>
+          <ellipse cx="33.5" cy="31" rx="3" ry="2" fill="#ffb3c1"/>
+          <path d="M22 30.5 Q24 33 26 30.5" stroke="#593e32" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
       <div style="min-width:0">
         <h1>나연이 가빈이네 가족 대시보드</h1>
         <div class="brand-meta"><b id="liveDate">날짜</b><span>·</span><span id="liveClock">시간</span></div>
@@ -5705,8 +5807,9 @@ renderAll();
       </div>
     </div>
     <div class="xmas-update-list">
-      <div><span>❄️</span><span><b>치이카와 크리스마스 테마</b>가 적용됐어요! 몽글몽글 내리는 눈이랑 꼬마전구를 구경해 보세요.</span></div>
-      <div><span>🎹</span><span>상단바 <b>🎵 공부 음악</b> 버튼을 누르면 아이들이 공부할 때 듣기 좋은 잔잔한 크리스마스 연주곡 3곡이 번갈아 계속 재생돼요.</span></div>
+      <div><span>❄️</span><span><b>치이카와 크리스마스 테마</b>가 적용됐어요! 몽글몽글 산타 토끼·다람쥐랑 내리는 눈송이를 구경해 보세요.</span></div>
+      <div><span>🎉</span><span><b>퀘스트를 하나 완료</b>할 때마다 귀여운 캐릭터 친구들이 랜덤으로 뿅! 튀어나와 응원해 줘요.</span></div>
+      <div><span>🎹</span><span>상단바 <b>🎵 공부 음악</b> 버튼을 누르면 아이들이 공부할 때 듣기 좋은 잔잔한 크리스마스 연주곡 5곡이 번갈아 계속 재생돼요.</span></div>
       <div><span>🛡️</span><span>기존 가족 포인트·달력·채팅 기록은 모두 그대로 안전하게 유지돼요!</span></div>
     </div>
     <div class="xmas-update-foot">
@@ -5720,7 +5823,13 @@ renderAll();
   const audio = document.getElementById('xmasAudio');
   const bgmBtn = document.getElementById('bgmBtn');
   if (audio && bgmBtn) {
-    const tracks = ['xmas-study.mp3', 'xmas-study-2.mp3', 'xmas-study-3.mp3'];
+    const tracks = [
+      'xmas-study.mp3',
+      'xmas-study-2.mp3',
+      'xmas-study-3.mp3',
+      'xmas-study-4.mp3',
+      'xmas-study-5.mp3'
+    ];
     let trackIdx = 0;
     audio.volume = 0.45;
     audio.src = tracks[0];
@@ -5728,7 +5837,7 @@ renderAll();
     function syncBgmUi() {
       bgmBtn.classList.toggle('bgm-on', playing);
       bgmBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-      bgmBtn.textContent = playing ? `🎵 공부 음악 (${trackIdx + 1}/3)` : '🎵 공부 음악 꺼짐';
+      bgmBtn.textContent = playing ? `🎵 공부 음악 (${trackIdx + 1}/5)` : '🎵 공부 음악 꺼짐';
     }
     audio.addEventListener('ended', () => {
       if (!playing) return;
@@ -5754,7 +5863,7 @@ renderAll();
     });
   }
 
-  const KEY = 'fq_xmas_update_seen_v28';
+  const KEY = 'fq_xmas_update_seen_v29';
   const appView = document.getElementById('appView');
   const modal = document.getElementById('xmasUpdateModal');
   const okBtn = document.getElementById('xmasUpdateOkBtn');
@@ -5778,6 +5887,44 @@ renderAll();
     obs.observe(appView, { attributes: true, attributeFilter: ['class'] });
     maybeShowUpdateNotice();
   }
+
+  const mascots = [
+    {
+      msg: '잘했어! ✨',
+      svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="28" r="8" fill="#fff"/><circle cx="69" cy="28" r="8" fill="#fff"/><path d="M21 60 C21 37 34 29 50 29 C66 29 79 37 79 60 C79 77 68 87 50 87 C32 87 21 77 21 60 Z" fill="#fff"/><path d="M35 31 C39 14 61 13 67 30 Z" fill="#f06b82"/><circle cx="69" cy="23" r="5" fill="#fff"/><rect x="33" y="28" width="35" height="7" rx="3.5" fill="#fff"/><path d="M23 62 C16 60 15 68 22 70" fill="#fff"/><path d="M77 62 C84 60 85 68 78 70" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="53" r="4" fill="#593e32"/><circle cx="38.7" cy="51.5" r="1.5" fill="#fff"/><circle cx="60" cy="53" r="4" fill="#593e32"/><circle cx="58.7" cy="51.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 58 Q48 61 50 58 Q52 61 54 58" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/><path d="M48 59.5 Q50 64 52 59.5 Z" fill="#f06b82"/></svg>`
+    },
+    {
+      msg: '최고야! 🎄',
+      svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 38 L29 18 L43 30 Z" fill="#7ea9d6"/><path d="M75 38 L71 18 L57 30 Z" fill="#7ea9d6"/><path d="M21 60 C21 37 34 29 50 29 C66 29 79 37 79 60 C79 77 68 87 50 87 C32 87 21 77 21 60 Z" fill="#fff"/><path d="M31 32 C41 26 59 26 69 32 C61 36 56 38 50 38 C44 38 39 36 31 32 Z" fill="#7ea9d6" stroke="none"/><path d="M29 75 Q50 82 71 75" stroke="#f06b82" stroke-width="6"/><path d="M23 62 C16 60 15 68 22 70" fill="#fff"/><path d="M77 62 C84 60 85 68 78 70" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="53" r="4" fill="#593e32"/><circle cx="38.7" cy="51.5" r="1.5" fill="#fff"/><circle cx="60" cy="53" r="4" fill="#593e32"/><circle cx="58.7" cy="51.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 58 Q48 61 50 58 Q52 61 54 58" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/></svg>`
+    },
+    {
+      msg: '야호! 🎁',
+      svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="38" cy="20" rx="7" ry="15" transform="rotate(-8 38 20)" fill="#fff5d6"/><ellipse cx="62" cy="20" rx="7" ry="15" transform="rotate(8 62 20)" fill="#fff5d6"/><ellipse cx="38" cy="21" rx="3" ry="9" transform="rotate(-8 38 21)" fill="#ffb7c5" stroke="none"/><ellipse cx="62" cy="21" rx="3" ry="9" transform="rotate(8 62 21)" fill="#ffb7c5" stroke="none"/><path d="M22 61 C22 39 35 31 50 31 C65 31 78 39 78 61 C78 78 67 87 50 87 C33 87 22 78 22 61 Z" fill="#fff7de"/><path d="M24 63 C17 61 16 69 23 71" fill="#fff7de"/><path d="M76 63 C83 61 84 69 77 71" fill="#fff7de"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff7de"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff7de"/></g><circle cx="40" cy="54" r="4" fill="#593e32"/><circle cx="38.7" cy="52.5" r="1.5" fill="#fff"/><circle cx="60" cy="54" r="4" fill="#593e32"/><circle cx="58.7" cy="52.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 59 Q48 62 50 59 Q52 62 54 59" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/><path d="M48 60.5 Q50 65 52 60.5 Z" fill="#f06b82"/></svg>`
+    },
+    {
+      msg: '우와~ ❄️',
+      svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M72 74 C92 71 96 44 82 36 C71 31 65 41 68 51" fill="#d9f0ff"/><circle cx="33" cy="37" r="8" fill="#fff"/><circle cx="67" cy="37" r="8" fill="#fff"/><circle cx="33" cy="37" r="4" fill="#cde8fb" stroke="none"/><circle cx="67" cy="37" r="4" fill="#cde8fb" stroke="none"/><path d="M22 61 C22 41 35 33 50 33 C65 33 78 41 78 61 C78 78 67 87 50 87 C33 87 22 78 22 61 Z" fill="#fff"/><path d="M35 35 C40 19 60 19 65 35 Z" fill="#76c490"/><circle cx="50" cy="21" r="4.5" fill="#ffd966"/><rect x="33" y="31" width="34" height="7" rx="3.5" fill="#fff"/><path d="M24 63 C17 61 16 69 23 71" fill="#fff"/><path d="M76 63 C83 61 84 69 77 71" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="54" r="4" fill="#593e32"/><circle cx="38.7" cy="52.5" r="1.5" fill="#fff"/><circle cx="60" cy="54" r="4" fill="#593e32"/><circle cx="58.7" cy="52.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 59 Q48 62 50 59 Q52 62 54 59" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/></svg>`
+    },
+    {
+      msg: '대단해! ⭐',
+      svg: `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="28" r="8" fill="#ffc9d6"/><circle cx="70" cy="28" r="8" fill="#ffc9d6"/><path d="M21 60 C21 37 34 29 50 29 C66 29 79 37 79 60 C79 77 68 87 50 87 C32 87 21 77 21 60 Z" fill="#ffc9d6"/><circle cx="50" cy="58" r="20" fill="#fff" stroke-width="2.4"/><path d="M23 62 C16 60 15 68 22 70" fill="#ffc9d6"/><path d="M77 62 C84 60 85 68 78 70" fill="#ffc9d6"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#ffc9d6"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#ffc9d6"/></g><circle cx="42" cy="54" r="3.6" fill="#593e32"/><circle cx="40.9" cy="52.7" r="1.3" fill="#fff"/><circle cx="58" cy="54" r="3.6" fill="#593e32"/><circle cx="56.9" cy="52.7" r="1.3" fill="#fff"/><ellipse cx="35" cy="60" rx="4.5" ry="2.8" fill="#ffb3c1"/><ellipse cx="65" cy="60" rx="4.5" ry="2.8" fill="#ffb3c1"/><path d="M46 58 Q48 61 50 58 Q52 61 54 58" stroke="#593e32" stroke-width="2" stroke-linecap="round"/><path d="M48 59.5 Q50 63.5 52 59.5 Z" fill="#f06b82"/></svg>`
+    }
+  ];
+  function popRandomChii() {
+    const pick = mascots[Math.floor(Math.random() * mascots.length)];
+    const el = document.createElement('div');
+    el.className = 'xmas-pop-wrap';
+    el.style.left = (22 + Math.random() * 56).toFixed(1) + '%';
+    el.innerHTML = `<div class="xmas-pop-bubble">${pick.msg}</div>${pick.svg}`;
+    document.body.appendChild(el);
+    setTimeout(() => { el.remove(); }, 1700);
+  }
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches('input[type="checkbox"][data-check="1"]') && t.checked) {
+      popRandomChii();
+    }
+  });
 })();
 </script>
 </body>
