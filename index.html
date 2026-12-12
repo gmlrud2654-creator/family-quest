@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbf6ee">
+<meta name="theme-color" content="#fff3f5">
 <title>나연이 가빈이네 가족 대시보드</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -1103,14 +1103,169 @@ body.admin-locked .ledger-askbar{display:none!important}
   .chat-compose{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
   .chat-msg{max-width:92%}
 }
+/* =========================================================
+   🎄 치이카와 크리스마스 컨셉 디자인 오버라이드 (데이터/로직 무변경)
+   ========================================================= */
+:root{
+  --paper:#fffdf9; --paper2:#fff5f7; --ink:#4a3b36; --ink2:#6b564f; --muted:#9e8881;
+  --line:#f4dce1; --lav:#e6899e; --lav-soft:#ffedf1; --pink:#eb7a95; --pink-soft:#ffe2ea;
+  --mint:#6ca882; --mint-soft:#e3f4e8; --gold:#f0c265; --peach:#ffe8dc;
+  --shadow:0 12px 32px rgba(185,120,130,.10), 0 3px 10px rgba(185,120,130,.06);
+  --shadow-sm:0 4px 12px rgba(185,120,130,.08);
+}
+body{
+  background:
+    radial-gradient(1050px 460px at 8% -6%, #ffe3ea 0%, rgba(255,227,234,0) 62%),
+    radial-gradient(920px 440px at 95% -2%, #dff3e6 0%, rgba(223,243,230,0) 58%),
+    radial-gradient(840px 520px at 50% 108%, #fff0d6 0%, rgba(255,240,214,0) 62%),
+    #fff8f5;
+  background-attachment:fixed;
+}
+/* ❄️ 보송보송 눈송이 레이어 (터치 방해 없음) */
+.xmas-snow{
+  position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden;
+}
+.xmas-flake{
+  position:absolute; top:-28px; color:#fff; opacity:.85;
+  text-shadow:0 0 6px rgba(255,192,203,.55), 0 1px 3px rgba(180,130,140,.2);
+  animation:xmasFall linear infinite;
+  user-select:none;
+}
+.xmas-flake.dot{
+  width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.9);
+  box-shadow:0 0 8px rgba(255,210,220,.7);
+}
+@keyframes xmasFall{
+  0%{transform:translate3d(0,-30px,0) rotate(0deg)}
+  50%{transform:translate3d(18px,50vh,0) rotate(180deg)}
+  100%{transform:translate3d(-12px,105vh,0) rotate(360deg)}
+}
+.xmas-flake:nth-child(1){left:4%; font-size:14px; animation-duration:11s; animation-delay:-2s}
+.xmas-flake:nth-child(2){left:11%; animation-duration:14s; animation-delay:-7s}
+.xmas-flake:nth-child(3){left:19%; font-size:12px; animation-duration:12s; animation-delay:-4s}
+.xmas-flake:nth-child(4){left:27%; animation-duration:15s; animation-delay:-9s}
+.xmas-flake:nth-child(5){left:35%; font-size:16px; animation-duration:13s; animation-delay:-1s}
+.xmas-flake:nth-child(6){left:43%; animation-duration:10.5s; animation-delay:-6s}
+.xmas-flake:nth-child(7){left:52%; font-size:13px; animation-duration:14.5s; animation-delay:-3s}
+.xmas-flake:nth-child(8){left:60%; animation-duration:11.5s; animation-delay:-8s}
+.xmas-flake:nth-child(9){left:68%; font-size:15px; animation-duration:13.5s; animation-delay:-5s}
+.xmas-flake:nth-child(10){left:76%; animation-duration:12.5s; animation-delay:-10s}
+.xmas-flake:nth-child(11){left:84%; font-size:12px; animation-duration:10s; animation-delay:-2.5s}
+.xmas-flake:nth-child(12){left:92%; animation-duration:14s; animation-delay:-6.5s}
+.xmas-flake:nth-child(13){left:15%; font-size:11px; animation-duration:16s; animation-delay:-11s}
+.xmas-flake:nth-child(14){left:48%; font-size:11px; animation-duration:15.5s; animation-delay:-12s}
+.xmas-flake:nth-child(15){left:72%; font-size:14px; animation-duration:11.2s; animation-delay:-4.5s}
+.xmas-flake:nth-child(16){left:88%; font-size:16px; animation-duration:13.8s; animation-delay:-7.5s}
+
+/* 🎄 상단 꼬마전구 가랜드 */
+.xmas-lights{
+  display:flex; justify-content:space-around; align-items:center; height:14px; margin:-4px 6px 10px;
+  position:relative; pointer-events:none;
+}
+.xmas-lights::before{
+  content:""; position:absolute; left:0; right:0; top:4px; height:2px;
+  background:repeating-linear-gradient(90deg, #e7c9c9 0 12px, transparent 12px 16px);
+  opacity:.65;
+}
+.xmas-lights i{
+  width:9px; height:11px; border-radius:50% 50% 45% 45%; display:block; position:relative; z-index:1;
+  animation:xmasTwinkle 2.2s infinite ease-in-out;
+}
+.xmas-lights i:nth-child(4n+1){background:#ff8fa3; box-shadow:0 2px 8px rgba(255,143,163,.65)}
+.xmas-lights i:nth-child(4n+2){background:#7cc996; box-shadow:0 2px 8px rgba(124,201,150,.6); animation-delay:.5s}
+.xmas-lights i:nth-child(4n+3){background:#ffd470; box-shadow:0 2px 8px rgba(255,212,112,.7); animation-delay:1s}
+.xmas-lights i:nth-child(4n){background:#ffa6c1; box-shadow:0 2px 8px rgba(255,166,193,.6); animation-delay:1.5s}
+@keyframes xmasTwinkle{
+  0%,100%{opacity:1; transform:scale(1)}
+  50%{opacity:.55; transform:scale(.86)}
+}
+
+/* 🎅 상단바 & 브랜드 */
+.topbar{
+  background:linear-gradient(#fff8f5 74%, rgba(255,248,245,0));
+}
+.brand-mark{
+  position:relative; border-radius:18px;
+  background:linear-gradient(135deg,#ffe2ea,#e2f5e8);
+  box-shadow:inset 0 0 0 2px #fff, 0 5px 14px rgba(235,122,149,.22);
+}
+.brand-mark::after{
+  content:"🎅"; position:absolute; top:-7px; right:-6px; font-size:14px; line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));
+}
+.brand h1::after{content:" 🎄"; font-size:.9em}
+.pill-btn{
+  border-color:#f4dce1; background:rgba(255,255,255,.94); border-radius:14px;
+  box-shadow:0 2px 6px rgba(185,120,130,.06);
+}
+.pill-btn:hover{background:#fff4f6; border-color:#f0c2cc}
+
+/* 🎁 몽글몽글 카드 & 버튼 */
+.card{
+  background:rgba(255,253,250,.94); border:1.5px solid #f5dfe4; border-radius:24px;
+  box-shadow:0 12px 30px rgba(190,125,135,.09), inset 0 0 0 1px rgba(255,255,255,.8);
+}
+.btn{border-radius:14px; border-color:#f2d7dd}
+.btn.primary{
+  background:linear-gradient(135deg,#f37d94,#e05d77); border-color:transparent; color:#fff;
+  box-shadow:0 4px 12px rgba(224,93,119,.24);
+}
+.btn.primary:hover{box-shadow:0 7px 18px rgba(224,93,119,.32)}
+.btn.soft{background:#ffedf1; border-color:#f8cfd9; color:#a84960}
+.count{background:#ffedf1; color:#a8556a}
+.allclear{
+  background:linear-gradient(135deg,#ffe59e,#ffc978); color:#7d4d12;
+  box-shadow:0 3px 10px rgba(240,194,101,.4);
+}
+
+/* 🎀 공지 배너 */
+.notice-banner{
+  background:linear-gradient(135deg,#fff5f7,#f2faf4); border:1.5px solid #f4cfd7; border-radius:20px;
+}
+
+/* 🗓️ 달력 & 디데이 */
+.day.today{color:#c9632b}
+.day.today::after{border:2px dashed #f0b95b}
+.day.selected{
+  background:linear-gradient(135deg,#ffe5ec,#ffeff3); color:#a8425b;
+  box-shadow:inset 0 0 0 1.5px #f0b0c0;
+}
+.day.holiday .dnum{color:#de4d68}
+.dday{background:#fff8f9; border-color:#f6e2e6; border-radius:14px}
+.dday:hover{background:#ffeff2}
+.dday-badge{background:linear-gradient(135deg,#7cc094,#5ea477)}
+.dday-badge.soon{background:linear-gradient(135deg,#f48ba0,#e4657f)}
+.dday-badge.today{background:linear-gradient(135deg,#f7c868,#ed9e44)}
+
+/* 🐰🐿️ 아이들 카드 */
+.child-card.pink{--acc:#eb7a95; --acc-soft:#ffe6ed; --acc-ink:#a84e65; --check:#e87d97}
+.child-card.mint{--acc:#6ca882; --acc-soft:#e4f5ea; --acc-ink:#3f7350; --check:#6ca882}
+.dex-badge{border-color:#f3d8de; background:#fff9fa; border-radius:13px}
+
+/* 🔐 로그인 카드 */
+.login-card{
+  background:rgba(255,253,250,.96); border:2px solid #f5dce2; border-radius:28px;
+  box-shadow:0 24px 60px rgba(190,120,130,.16);
+}
+.login-card .eyebrow{color:#d47d90}
 </style>
 </head>
 <body>
+<div class="xmas-snow" aria-hidden="true">
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake dot"></span>
+  <span class="xmas-flake">❄️</span><span class="xmas-flake">❄️</span>
+  <span class="xmas-flake dot"></span><span class="xmas-flake">❄️</span>
+</div>
 
 <!-- ================= 로그인 ================= -->
 <div id="loginView" class="login-wrap">
   <div class="login-card">
-    <div class="login-art">🐰🐿️</div>
+    <div class="login-art">🎄🐰❄️🐿️🎁</div>
     <p class="eyebrow">OUR FAMILY QUEST</p>
     <h1>나연이 가빈이네<br>가족 대시보드</h1>
     <p class="sub">태블릿과 아이패드에서 같은 계정으로 로그인하면<br>가족 기록이 함께 보여요 ✨</p>
@@ -1151,6 +1306,9 @@ body.admin-locked .ledger-askbar{display:none!important}
       <button class="pill-btn ghost" id="logoutBtn">로그아웃</button>
     </div>
   </header>
+  <div class="xmas-lights" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
 
   <!-- ---------- 📢 가족 공지 ---------- -->
   <section class="notice-banner hidden" id="noticeBanner" aria-live="polite">
