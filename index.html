@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff3f5">
+<meta name="theme-color" content="#d6334a">
 <title>나연이 가빈이네 가족 대시보드</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -1104,36 +1104,36 @@ body.admin-locked .ledger-askbar{display:none!important}
   .chat-msg{max-width:92%}
 }
 /* =========================================================
-   🎄 치이카와 크리스마스 컨셉 디자인 오버라이드 (데이터/로직 무변경)
+   🎄 치이카와 크리스마스 컨셉 디자인 오버라이드 (화려한 빨강·초록·골드)
    ========================================================= */
 :root{
-  --paper:#fffdf9; --paper2:#fff5f7; --ink:#4a3b36; --ink2:#6b564f; --muted:#9e8881;
-  --line:#f4dce1; --lav:#e6899e; --lav-soft:#ffedf1; --pink:#eb7a95; --pink-soft:#ffe2ea;
-  --mint:#6ca882; --mint-soft:#e3f4e8; --gold:#f0c265; --peach:#ffe8dc;
-  --shadow:0 12px 32px rgba(185,120,130,.10), 0 3px 10px rgba(185,120,130,.06);
-  --shadow-sm:0 4px 12px rgba(185,120,130,.08);
+  --paper:#ffffff; --paper2:#fff6f7; --ink:#3d2824; --ink2:#5e4039; --muted:#8f6d66;
+  --line:#f0c4cb; --lav:#d6334a; --lav-soft:#ffe6ea; --pink:#d6334a; --pink-soft:#ffe3e8;
+  --mint:#1f7a4c; --mint-soft:#e0f3e8; --gold:#f2b632; --peach:#ffe4d6;
+  --shadow:0 12px 32px rgba(170,40,60,.12), 0 3px 10px rgba(31,122,76,.08);
+  --shadow-sm:0 4px 12px rgba(170,40,60,.10);
 }
 body{
   background:
-    radial-gradient(1050px 460px at 8% -6%, #ffe3ea 0%, rgba(255,227,234,0) 62%),
-    radial-gradient(920px 440px at 95% -2%, #dff3e6 0%, rgba(223,243,230,0) 58%),
-    radial-gradient(840px 520px at 50% 108%, #fff0d6 0%, rgba(255,240,214,0) 62%),
-    #fff8f5;
+    radial-gradient(1000px 460px at 5% -5%, rgba(214,51,74,.28) 0%, rgba(214,51,74,0) 62%),
+    radial-gradient(960px 460px at 95% -5%, rgba(31,122,76,.26) 0%, rgba(31,122,76,0) 60%),
+    radial-gradient(880px 500px at 50% 105%, rgba(242,182,50,.24) 0%, rgba(242,182,50,0) 62%),
+    linear-gradient(180deg, #fff4f5 0%, #f4fbf6 52%, #fff8eb 100%);
   background-attachment:fixed;
 }
-/* ❄️ 보송보송 눈송이 레이어 (터치 방해 없음) */
+/* ❄️ 눈송이 레이어 (화려한 빨강·초록 위에서 선명하게 빛나는 눈송이) */
 .xmas-snow{
   position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden;
 }
 .xmas-flake{
-  position:absolute; top:-28px; color:#fff; opacity:.85;
-  text-shadow:0 0 6px rgba(255,192,203,.55), 0 1px 3px rgba(180,130,140,.2);
+  position:absolute; top:-28px; color:#fff; opacity:.95;
+  text-shadow:0 0 8px rgba(214,51,74,.45), 0 0 4px rgba(255,255,255,.95);
   animation:xmasFall linear infinite;
   user-select:none;
 }
 .xmas-flake.dot{
-  width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.9);
-  box-shadow:0 0 8px rgba(255,210,220,.7);
+  width:9px; height:9px; border-radius:50%; background:#fff;
+  box-shadow:0 0 10px rgba(255,255,255,.95), 0 0 6px rgba(242,182,50,.55);
 }
 @keyframes xmasFall{
   0%{transform:translate3d(0,-30px,0) rotate(0deg)}
@@ -1157,102 +1157,107 @@ body{
 .xmas-flake:nth-child(15){left:72%; font-size:14px; animation-duration:11.2s; animation-delay:-4.5s}
 .xmas-flake:nth-child(16){left:88%; font-size:16px; animation-duration:13.8s; animation-delay:-7.5s}
 
-/* 🎄 상단 꼬마전구 가랜드 */
+/* 🎄 상단 꼬마전구 가랜드 (화려한 빨강·초록·골드) */
 .xmas-lights{
-  display:flex; justify-content:space-around; align-items:center; height:14px; margin:-4px 6px 10px;
+  display:flex; justify-content:space-around; align-items:center; height:18px; margin:-4px 4px 12px;
   position:relative; pointer-events:none;
 }
 .xmas-lights::before{
-  content:""; position:absolute; left:0; right:0; top:4px; height:2px;
-  background:repeating-linear-gradient(90deg, #e7c9c9 0 12px, transparent 12px 16px);
-  opacity:.65;
+  content:""; position:absolute; left:0; right:0; top:4px; height:3px;
+  background:repeating-linear-gradient(90deg, #1f7a4c 0 14px, #d6334a 14px 28px);
+  border-radius:99px; opacity:.85;
 }
 .xmas-lights i{
-  width:9px; height:11px; border-radius:50% 50% 45% 45%; display:block; position:relative; z-index:1;
-  animation:xmasTwinkle 2.2s infinite ease-in-out;
+  width:11px; height:14px; border-radius:50% 50% 45% 45%; display:block; position:relative; z-index:1;
+  animation:xmasTwinkle 1.6s infinite ease-in-out;
 }
-.xmas-lights i:nth-child(4n+1){background:#ff8fa3; box-shadow:0 2px 8px rgba(255,143,163,.65)}
-.xmas-lights i:nth-child(4n+2){background:#7cc996; box-shadow:0 2px 8px rgba(124,201,150,.6); animation-delay:.5s}
-.xmas-lights i:nth-child(4n+3){background:#ffd470; box-shadow:0 2px 8px rgba(255,212,112,.7); animation-delay:1s}
-.xmas-lights i:nth-child(4n){background:#ffa6c1; box-shadow:0 2px 8px rgba(255,166,193,.6); animation-delay:1.5s}
+.xmas-lights i:nth-child(3n+1){background:#ff3b5c; box-shadow:0 0 10px rgba(255,59,92,.85)}
+.xmas-lights i:nth-child(3n+2){background:#24a862; box-shadow:0 0 10px rgba(36,168,98,.85); animation-delay:.5s}
+.xmas-lights i:nth-child(3n){background:#ffd038; box-shadow:0 0 12px rgba(255,208,56,.95); animation-delay:1s}
 @keyframes xmasTwinkle{
-  0%,100%{opacity:1; transform:scale(1)}
-  50%{opacity:.55; transform:scale(.86)}
+  0%,100%{opacity:1; transform:scale(1.06)}
+  50%{opacity:.5; transform:scale(.84)}
 }
 
-/* 🎅 상단바 & 브랜드 (치이카와풍 갈색선 + 볼터치) */
+/* 🎅 상단바 & 브랜드 */
 .topbar{
-  background:linear-gradient(#fff8f5 74%, rgba(255,248,245,0));
+  background:linear-gradient(90deg, rgba(255,235,238,.94), rgba(232,247,238,.94));
+  border:2px solid #f0b8c0; border-radius:22px; padding:10px 14px; margin-bottom:8px;
+  box-shadow:0 6px 20px rgba(180,45,65,.10);
 }
 .brand-mark{
   position:relative; border-radius:18px; padding:4px;
-  background:linear-gradient(135deg,#ffe5ec,#e6f6ec);
-  border:2px solid #6b4c3e;
-  box-shadow:0 4px 0 #f2cfd6, 0 6px 14px rgba(107,76,62,.12);
+  background:linear-gradient(135deg,#ffd6de,#ccf0db);
+  border:2px solid #593e32;
+  box-shadow:0 4px 0 #d6334a, 0 6px 14px rgba(107,76,62,.16);
 }
 .brand-mark svg{width:100%; height:100%; display:block}
 .brand-mark::after{
-  content:"🎄"; position:absolute; top:-8px; right:-8px; font-size:14px; line-height:1;
-  filter:drop-shadow(0 2px 3px rgba(0,0,0,.12));
+  content:"🎄"; position:absolute; top:-8px; right:-8px; font-size:15px; line-height:1;
+  filter:drop-shadow(0 2px 3px rgba(0,0,0,.15));
 }
-.brand h1{color:#593e32}
-.brand h1::after{content:" 🎄"; font-size:.9em}
+.brand h1{color:#b82036}
+.brand h1::after{content:" 🎅🎄"; font-size:.9em}
 .pill-btn{
-  border:1.5px solid #edd2d7; background:rgba(255,255,255,.95); border-radius:14px; color:#593e32;
-  box-shadow:0 2px 0 #f4dfe3, 0 3px 8px rgba(185,120,130,.06);
+  border:1.5px solid #ebb8c1; background:#fff; border-radius:14px; color:#593e32;
+  box-shadow:0 2px 0 #f2ccd3, 0 3px 8px rgba(185,60,80,.08);
 }
-.pill-btn:hover{background:#fff4f6; border-color:#e5b2be}
+.pill-btn:hover{background:#ffe9ed; border-color:#d6334a; color:#b82036}
 
-/* 🎁 몽글몽글 치이카와풍 카드 & 버튼 */
+/* 🎁 캔디케인/빨강·초록 화려한 카드 & 버튼 */
 .card{
-  background:rgba(255,253,250,.96); border:2px solid #eed4d9; border-radius:26px;
-  box-shadow:0 5px 0 #f5e1e5, 0 12px 28px rgba(160,110,115,.09);
+  background:rgba(255,255,255,.97); border:2px solid #efc2ca; border-radius:26px;
+  box-shadow:0 5px 0 #f4cfd6, 0 14px 30px rgba(170,40,60,.10);
 }
-.btn{border-radius:15px; border:1.5px solid #edd0d6; color:#593e32}
+.col:nth-child(even) .card{
+  border-color:#b5dec6;
+  box-shadow:0 5px 0 #ccead8, 0 14px 30px rgba(31,122,76,.10);
+}
+.btn{border-radius:15px; border:1.5px solid #ebc0c8; color:#593e32}
 .btn.primary{
-  background:linear-gradient(135deg,#f47f96,#e25f7a); border:2px solid #6b4c3e; color:#fff;
-  box-shadow:0 3px 0 #c94b66, 0 6px 14px rgba(224,93,119,.24);
+  background:linear-gradient(135deg,#e63950,#c41e3a); border:2px solid #593e32; color:#fff;
+  box-shadow:0 3px 0 #8f1428, 0 6px 16px rgba(214,51,74,.28);
 }
-.btn.primary:hover{box-shadow:0 4px 0 #c94b66, 0 8px 18px rgba(224,93,119,.32)}
-.btn.soft{background:#ffedf1; border-color:#f6c8d3; color:#9e4258}
-.count{background:#ffedf1; color:#9e4a60; border:1px solid #f7d5dd}
+.btn.primary:hover{box-shadow:0 4px 0 #8f1428, 0 8px 20px rgba(214,51,74,.38)}
+.btn.soft{background:#e3f5ea; border-color:#9ed4b5; color:#18633d}
+.count{background:#ffe3e8; color:#b82036; border:1px solid #f5b8c3}
 .allclear{
-  background:linear-gradient(135deg,#ffe59e,#ffc978); color:#6b4110; border:1.5px solid #d9a145;
-  box-shadow:0 3px 10px rgba(240,194,101,.4);
+  background:linear-gradient(135deg,#ffe270,#f7b529); color:#663a00; border:1.5px solid #c98810;
+  box-shadow:0 3px 10px rgba(242,182,50,.5);
 }
 .login-art{display:flex; justify-content:center; margin-bottom:6px}
 .login-art svg{width:176px; height:86px; display:block}
 
 /* 🎀 공지 배너 */
 .notice-banner{
-  background:linear-gradient(135deg,#fff5f7,#f2faf4); border:1.5px solid #f4cfd7; border-radius:20px;
+  background:linear-gradient(135deg,#ffe8ec,#e4f7ec); border:2px solid #e67c8e; border-radius:20px;
 }
 
 /* 🗓️ 달력 & 디데이 */
-.day.today{color:#c9632b}
-.day.today::after{border:2px dashed #f0b95b}
+.day.today{color:#b82036; font-weight:900}
+.day.today::after{border:2px dashed #1f7a4c}
 .day.selected{
-  background:linear-gradient(135deg,#ffe5ec,#ffeff3); color:#a8425b;
-  box-shadow:inset 0 0 0 1.5px #f0b0c0;
+  background:linear-gradient(135deg,#ffd6de,#ffe8ed); color:#a6192e;
+  box-shadow:inset 0 0 0 2px #d6334a;
 }
-.day.holiday .dnum{color:#de4d68}
-.dday{background:#fff8f9; border-color:#f6e2e6; border-radius:14px}
-.dday:hover{background:#ffeff2}
-.dday-badge{background:linear-gradient(135deg,#7cc094,#5ea477)}
-.dday-badge.soon{background:linear-gradient(135deg,#f48ba0,#e4657f)}
-.dday-badge.today{background:linear-gradient(135deg,#f7c868,#ed9e44)}
+.day.holiday .dnum{color:#d6334a}
+.dday{background:#fff7f8; border-color:#f3c8d0; border-radius:14px}
+.dday:hover{background:#ffeaee}
+.dday-badge{background:linear-gradient(135deg,#248f59,#17663e)}
+.dday-badge.soon{background:linear-gradient(135deg,#eb465f,#c41e3a)}
+.dday-badge.today{background:linear-gradient(135deg,#ffcf4d,#eb9b17)}
 
 /* 🐰🐿️ 아이들 카드 */
-.child-card.pink{--acc:#eb7a95; --acc-soft:#ffe6ed; --acc-ink:#a84e65; --check:#e87d97}
-.child-card.mint{--acc:#6ca882; --acc-soft:#e4f5ea; --acc-ink:#3f7350; --check:#6ca882}
-.dex-badge{border-color:#f3d8de; background:#fff9fa; border-radius:13px}
+.child-card.pink{--acc:#d6334a; --acc-soft:#ffe0e6; --acc-ink:#a6192e; --check:#d6334a}
+.child-card.mint{--acc:#1f7a4c; --acc-soft:#ddf5e7; --acc-ink:#165e39; --check:#1f7a4c}
+.dex-badge{border-color:#efc2ca; background:#fff7f8; border-radius:13px}
 
-/* 🔐 로그인 카드 */
+/* 🔐 로그인 카드 (화려한 빨강·초록 크리스마스 프레임) */
 .login-card{
-  background:rgba(255,253,250,.96); border:2px solid #f5dce2; border-radius:28px;
-  box-shadow:0 24px 60px rgba(190,120,130,.16);
+  background:rgba(255,255,255,.97); border:3px solid #d6334a; border-radius:28px;
+  box-shadow:0 0 0 5px rgba(31,122,76,.18), 0 24px 60px rgba(170,40,60,.22);
 }
-.login-card .eyebrow{color:#d47d90}
+.login-card .eyebrow{color:#1f7a4c; font-weight:900}
 
 /* 🎵 공부 BGM 버튼 & 🎄 1회 업데이트 안내 팝업 */
 .pill-btn.bgm-on{
@@ -5863,7 +5868,7 @@ renderAll();
     });
   }
 
-  const KEY = 'fq_xmas_update_seen_v29';
+  const KEY = 'fq_xmas_update_seen_v30';
   const appView = document.getElementById('appView');
   const modal = document.getElementById('xmasUpdateModal');
   const okBtn = document.getElementById('xmasUpdateOkBtn');
