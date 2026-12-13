@@ -586,10 +586,23 @@
     position: absolute;
     left: 15vw;
     top: 70vh;
-    width: 64px;
-    height: 64px;
+    width: 68px;
+    height: 68px;
+    pointer-events: auto;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
     will-change: left, top, transform;
     transition: left 3.2s cubic-bezier(.42,.08,.58,.92), top 3.2s cubic-bezier(.42,.08,.58,.92);
+  }
+  .chii-runner.is-tapped .chii-runner-inner {
+    animation: chiiTapSpin 0.55s cubic-bezier(.22,1,.36,1);
+  }
+  @keyframes chiiTapSpin {
+    0%   { transform: translateY(0) scale(1) rotate(0deg); }
+    40%  { transform: translateY(-28px) scale(1.22) rotate(-14deg); }
+    75%  { transform: translateY(-10px) scale(1.08) rotate(10deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
   }
   .chii-runner-inner {
     width: 100%;
@@ -1106,8 +1119,30 @@
       const raw = localStorage.getItem(getPrefix() + id);
       if (raw) {
         const book = JSON.parse(raw);
-        book.status = book.status === 'done' ? 'doing' : 'done';
+        const wasDone = book.status === 'done';
+        book.status = wasDone ? 'doing' : 'done';
         book.updatedAt = Date.now();
+        if (!wasDone && !book.pointGiven) {
+          book.pointGiven = true;
+          try {
+            const d = new Date();
+            const dk = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+            const queue = JSON.parse(localStorage.getItem('fq_pending_book_points') || '[]');
+            queue.push({ child: state.child, bookId: book.id, title: book.title, date: dk, ts: Date.now() });
+            localStorage.setItem('fq_pending_book_points', JSON.stringify(queue));
+            let t = document.getElementById('wbToast');
+            if (!t) {
+              t = document.createElement('div');
+              t.id = 'wbToast';
+              t.style.cssText = 'position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#1f7a4c;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;font-size:13.5px;z-index:9999;box-shadow:0 6px 18px rgba(0,0,0,0.2);white-space:nowrap;';
+              document.body.appendChild(t);
+            }
+            t.textContent = `🎉 '${book.title}' 완료! 대시보드 +500P 적립 예약됨`;
+            t.style.display = 'block';
+            clearTimeout(window._wbToastTimer);
+            window._wbToastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+          } catch (err) {}
+        }
         saveBook(book);
         state.confirmDelId = null;
         render();
@@ -1183,22 +1218,30 @@
 
   render();
 
-  // 🐾 랜덤 치이카와 친구 한 마리 화면 속에서 뛰어다니기
+  // 🐾 원작 판박이 치이카와 5인방 (치이카와·하치와레·우사기·모몽가·파자마 치이카와)
   const chiiList = [
-    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="8" fill="#fff"/><circle cx="68" cy="36" r="8" fill="#fff"/><path d="M22 61 C22 41 35 33 50 33 C65 33 78 41 78 61 C78 78 67 87 50 87 C33 87 22 78 22 61 Z" fill="#fff"/><path d="M35 35 C40 19 60 19 65 35 Z" fill="#e63950"/><circle cx="50" cy="21" r="4.5" fill="#fff"/><rect x="33" y="31" width="34" height="7" rx="3.5" fill="#fff"/><path d="M24 63 C17 61 16 69 23 71" fill="#fff"/><path d="M76 63 C83 61 84 69 77 71" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="54" r="4" fill="#593e32"/><circle cx="38.7" cy="52.5" r="1.5" fill="#fff"/><circle cx="60" cy="54" r="4" fill="#593e32"/><circle cx="58.7" cy="52.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 59 Q48 62 50 59 Q52 62 54 59" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 38 L29 18 L43 30 Z" fill="#7ea9d6"/><path d="M75 38 L71 18 L57 30 Z" fill="#7ea9d6"/><path d="M21 60 C21 37 34 29 50 29 C66 29 79 37 79 60 C79 77 68 87 50 87 C32 87 21 77 21 60 Z" fill="#fff"/><path d="M31 32 C41 26 59 26 69 32 C61 36 56 38 50 38 C44 38 39 36 31 32 Z" fill="#7ea9d6" stroke="none"/><path d="M29 75 Q50 82 71 75" stroke="#f06b82" stroke-width="6"/><path d="M23 62 C16 60 15 68 22 70" fill="#fff"/><path d="M77 62 C84 60 85 68 78 70" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="53" r="4" fill="#593e32"/><circle cx="38.7" cy="51.5" r="1.5" fill="#fff"/><circle cx="60" cy="53" r="4" fill="#593e32"/><circle cx="58.7" cy="51.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="60" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 58 Q48 61 50 58 Q52 61 54 58" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="38" cy="20" rx="7" ry="15" transform="rotate(-8 38 20)" fill="#fff5d6"/><ellipse cx="62" cy="20" rx="7" ry="15" transform="rotate(8 62 20)" fill="#fff5d6"/><ellipse cx="38" cy="21" rx="3" ry="9" transform="rotate(-8 38 21)" fill="#ffb7c5" stroke="none"/><ellipse cx="62" cy="21" rx="3" ry="9" transform="rotate(8 62 21)" fill="#ffb7c5" stroke="none"/><path d="M22 61 C22 39 35 31 50 31 C65 31 78 39 78 61 C78 78 67 87 50 87 C33 87 22 78 22 61 Z" fill="#fff7de"/><path d="M24 63 C17 61 16 69 23 71" fill="#fff7de"/><path d="M76 63 C83 61 84 69 77 71" fill="#fff7de"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff7de"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff7de"/></g><circle cx="40" cy="54" r="4" fill="#593e32"/><circle cx="38.7" cy="52.5" r="1.5" fill="#fff"/><circle cx="60" cy="54" r="4" fill="#593e32"/><circle cx="58.7" cy="52.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 59 Q48 62 50 59 Q52 62 54 59" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/><path d="M48 60.5 Q50 65 52 60.5 Z" fill="#f06b82"/></svg>`,
-    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M72 74 C92 71 96 44 82 36 C71 31 65 41 68 51" fill="#d9f0ff"/><circle cx="33" cy="37" r="8" fill="#fff"/><circle cx="67" cy="37" r="8" fill="#fff"/><circle cx="33" cy="37" r="4" fill="#cde8fb" stroke="none"/><circle cx="67" cy="37" r="4" fill="#cde8fb" stroke="none"/><path d="M22 61 C22 41 35 33 50 33 C65 33 78 41 78 61 C78 78 67 87 50 87 C33 87 22 78 22 61 Z" fill="#fff"/><path d="M35 35 C40 19 60 19 65 35 Z" fill="#76c490"/><circle cx="50" cy="21" r="4.5" fill="#ffd966"/><rect x="33" y="31" width="34" height="7" rx="3.5" fill="#fff"/><path d="M24 63 C17 61 16 69 23 71" fill="#fff"/><path d="M76 63 C83 61 84 69 77 71" fill="#fff"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#fff"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#fff"/></g><circle cx="40" cy="54" r="4" fill="#593e32"/><circle cx="38.7" cy="52.5" r="1.5" fill="#fff"/><circle cx="60" cy="54" r="4" fill="#593e32"/><circle cx="58.7" cy="52.5" r="1.5" fill="#fff"/><ellipse cx="30" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><ellipse cx="70" cy="61" rx="5.5" ry="3.5" fill="#ffb3c1"/><path d="M46 59 Q48 62 50 59 Q52 62 54 59" stroke="#593e32" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#593e32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="28" r="8" fill="#ffc9d6"/><circle cx="70" cy="28" r="8" fill="#ffc9d6"/><path d="M21 60 C21 37 34 29 50 29 C66 29 79 37 79 60 C79 77 68 87 50 87 C32 87 21 77 21 60 Z" fill="#ffc9d6"/><circle cx="50" cy="58" r="20" fill="#fff" stroke-width="2.4"/><path d="M23 62 C16 60 15 68 22 70" fill="#ffc9d6"/><path d="M77 62 C84 60 85 68 78 70" fill="#ffc9d6"/><ellipse cx="40" cy="88" rx="5" ry="3.5" fill="#ffc9d6"/><ellipse cx="60" cy="88" rx="5" ry="3.5" fill="#ffc9d6"/></g><circle cx="42" cy="54" r="3.6" fill="#593e32"/><circle cx="40.9" cy="52.7" r="1.3" fill="#fff"/><circle cx="58" cy="54" r="3.6" fill="#593e32"/><circle cx="56.9" cy="52.7" r="1.3" fill="#fff"/><ellipse cx="35" cy="60" rx="4.5" ry="2.8" fill="#ffb3c1"/><ellipse cx="65" cy="60" rx="4.5" ry="2.8" fill="#ffb3c1"/><path d="M46 58 Q48 61 50 58 Q52 61 54 58" stroke="#593e32" stroke-width="2" stroke-linecap="round"/><path d="M48 59.5 Q50 63.5 52 59.5 Z" fill="#f06b82"/></svg>`
+    // 1. 치이카와
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="27" r="7.5" fill="#fff"/><circle cx="71" cy="27" r="7.5" fill="#fff"/><path d="M18 57 C18 35 32 25 50 25 C68 25 82 35 82 57 C82 72 75 85 65 86 L64 92 C60 93 57 90 57 86 L43 86 C43 90 40 93 36 92 L35 86 C25 85 18 72 18 57 Z" fill="#fff"/><path d="M20 63 C13 61 13 70 21 71" fill="#fff"/><path d="M80 63 C87 61 87 70 79 71" fill="#fff"/></g><ellipse cx="29" cy="59" rx="6.5" ry="4.2" fill="#ffb3c1"/><ellipse cx="71" cy="59" rx="6.5" ry="4.2" fill="#ffb3c1"/><path d="M26 57 L24 61 M29 57 L27 61 M32 57 L30 61 M68 57 L66 61 M71 57 L69 61 M74 57 L72 61" stroke="#e5738a" stroke-width="1.4" stroke-linecap="round"/><circle cx="39" cy="50" r="4.5" fill="#4e342e"/><circle cx="38" cy="48.5" r="1.7" fill="#fff"/><circle cx="40.2" cy="51.2" r="0.9" fill="#fff"/><circle cx="61" cy="50" r="4.5" fill="#4e342e"/><circle cx="60" cy="48.5" r="1.7" fill="#fff"/><circle cx="62.2" cy="51.2" r="0.9" fill="#fff"/><path d="M46.5 55 Q48.2 57.5 50 55 Q51.8 57.5 53.5 55" stroke="#4e342e" stroke-width="2.1" stroke-linecap="round"/><path d="M48 56.5 Q50 63 52 56.5 Z" fill="#f06b82" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    // 2. 하치와레
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M68 82 C78 82 84 79 83 75 C82 72 75 74 71 77" fill="#5d92be"/><path d="M23 39 L27 16 L43 28 Z" fill="#5d92be"/><path d="M77 39 L73 16 L57 28 Z" fill="#5d92be"/><path d="M18 57 C18 35 32 25 50 25 C68 25 82 35 82 57 C82 72 75 85 65 86 L64 92 C60 93 57 90 57 86 L43 86 C43 90 40 93 36 92 L35 86 C25 85 18 72 18 57 Z" fill="#fff"/><path d="M23 41 C26 27 36 24 46 25 L50 34 L54 25 C64 24 74 27 77 41 C69 37 58 35 50 38 C42 35 31 37 23 41 Z" fill="#5d92be" stroke="none"/><path d="M20 63 C13 61 13 70 21 71" fill="#fff"/><path d="M80 63 C87 61 87 70 79 71" fill="#fff"/></g><ellipse cx="29" cy="59" rx="6.5" ry="4.2" fill="#ffb3c1"/><ellipse cx="71" cy="59" rx="6.5" ry="4.2" fill="#ffb3c1"/><path d="M26 57 L24 61 M29 57 L27 61 M32 57 L30 61 M68 57 L66 61 M71 57 L69 61 M74 57 L72 61" stroke="#e5738a" stroke-width="1.4" stroke-linecap="round"/><circle cx="39" cy="50" r="4.5" fill="#4e342e"/><circle cx="38" cy="48.5" r="1.7" fill="#fff"/><circle cx="40.2" cy="51.2" r="0.9" fill="#fff"/><circle cx="61" cy="50" r="4.5" fill="#4e342e"/><circle cx="60" cy="48.5" r="1.7" fill="#fff"/><circle cx="62.2" cy="51.2" r="0.9" fill="#fff"/><path d="M46.5 55 Q48.2 57.5 50 55 Q51.8 57.5 53.5 55" stroke="#4e342e" stroke-width="2.1" stroke-linecap="round"/><path d="M48 56.5 Q50 63 52 56.5 Z" fill="#f06b82" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    // 3. 우사기
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="41" cy="20" rx="6.5" ry="15" transform="rotate(-7 41 20)" fill="#fff2cc"/><ellipse cx="59" cy="20" rx="6.5" ry="15" transform="rotate(7 59 20)" fill="#fff2cc"/><ellipse cx="41" cy="21" rx="2.8" ry="9" transform="rotate(-7 41 21)" fill="#ffb7c5" stroke="none"/><ellipse cx="59" cy="21" rx="2.8" ry="9" transform="rotate(7 59 21)" fill="#ffb7c5" stroke="none"/><path d="M20 59 C20 38 33 28 50 28 C67 28 80 38 80 59 C80 73 73 85 63 86 L62 92 C58 93 55 90 55 86 L45 86 C45 90 42 93 38 92 L37 86 C27 85 20 73 20 59 Z" fill="#fff2cc"/><path d="M21 63 C14 61 14 70 22 71" fill="#fff2cc"/><path d="M79 63 C86 61 86 70 78 71" fill="#fff2cc"/></g><path d="M33 42 Q39 38 44 41" stroke="#4e342e" stroke-width="1.8" stroke-linecap="round"/><path d="M56 41 Q61 38 67 42" stroke="#4e342e" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="30" cy="59" rx="6.2" ry="4" fill="#ffb3c1"/><ellipse cx="70" cy="59" rx="6.2" ry="4" fill="#ffb3c1"/><path d="M27 57 L25 61 M30 57 L28 61 M33 57 L31 61 M67 57 L65 61 M70 57 L68 61 M73 57 L71 61" stroke="#e5738a" stroke-width="1.4" stroke-linecap="round"/><circle cx="39" cy="50" r="4.5" fill="#4e342e"/><circle cx="38" cy="48.5" r="1.7" fill="#fff"/><circle cx="40.2" cy="51.2" r="0.9" fill="#fff"/><circle cx="61" cy="50" r="4.5" fill="#4e342e"/><circle cx="60" cy="48.5" r="1.7" fill="#fff"/><circle cx="62.2" cy="51.2" r="0.9" fill="#fff"/><path d="M46.5 55 Q48.2 57.5 50 55 Q51.8 57.5 53.5 55" stroke="#4e342e" stroke-width="2.1" stroke-linecap="round"/><path d="M48 56.5 Q50 63 52 56.5 Z" fill="#f06b82" stroke="#4e342e" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    // 4. 모몽가
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M62 84 C88 85 95 45 78 32 C65 24 58 38 62 52" fill="#b8dcf2"/><circle cx="30" cy="34" r="9" fill="#fff"/><circle cx="66" cy="34" r="9" fill="#fff"/><circle cx="30" cy="34" r="4.5" fill="#b8dcf2" stroke="none"/><circle cx="66" cy="34" r="4.5" fill="#b8dcf2" stroke="none"/><path d="M18 59 C18 39 31 30 48 30 C65 30 78 39 78 59 C78 74 71 85 61 86 L60 91 C56 92 54 89 54 86 L42 86 C42 89 40 92 36 91 L35 86 C25 85 18 74 18 59 Z" fill="#fff"/><path d="M20 63 C14 62 14 70 21 71" fill="#fff"/><path d="M76 63 C82 62 82 70 75 71" fill="#fff"/></g><ellipse cx="28" cy="60" rx="6" ry="3.8" fill="#ffb3c1"/><ellipse cx="68" cy="60" rx="6" ry="3.8" fill="#ffb3c1"/><path d="M25 58 L23 62 M28 58 L26 62 M31 58 L29 62 M65 58 L63 62 M68 58 L66 62 M71 58 L69 62" stroke="#e5738a" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="38" cy="52" rx="4.5" ry="3.8" fill="#4e342e"/><path d="M34.5 51.5 Q38 50 41.5 51.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="58" cy="52" rx="4.5" ry="3.8" fill="#4e342e"/><path d="M54.5 51.5 Q58 50 61.5 51.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="48" cy="54" r="2.2" fill="#8cc6ea"/><path d="M45 57 Q46.5 59 48 57 Q49.5 59 51 57" stroke="#4e342e" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    // 5. 파자마 치이카와
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><g stroke="#4e342e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="25" r="8.5" fill="#ffc4d2"/><circle cx="71" cy="25" r="8.5" fill="#ffc4d2"/><path d="M18 57 C18 35 32 25 50 25 C68 25 82 35 82 57 C82 72 75 85 65 86 L64 92 C60 93 57 90 57 86 L43 86 C43 90 40 93 36 92 L35 86 C25 85 18 72 18 57 Z" fill="#ffc4d2"/><circle cx="50" cy="54" r="22" fill="#fff" stroke-width="2.4"/><path d="M20 63 C13 61 13 70 21 71" fill="#ffc4d2"/><path d="M80 63 C87 61 87 70 79 71" fill="#ffc4d2"/></g><circle cx="50" cy="80" r="2" fill="#fff" stroke="#4e342e" stroke-width="1.3"/><circle cx="50" cy="86" r="2" fill="#fff" stroke="#4e342e" stroke-width="1.3"/><ellipse cx="34" cy="58" rx="5" ry="3.2" fill="#ffb3c1"/><ellipse cx="66" cy="58" rx="5" ry="3.2" fill="#ffb3c1"/><path d="M32 56.5 L30.5 59.5 M34 56.5 L32.5 59.5 M36 56.5 L34.5 59.5 M64 56.5 L62.5 59.5 M66 56.5 L64.5 59.5 M68 56.5 L66.5 59.5" stroke="#e5738a" stroke-width="1.2" stroke-linecap="round"/><circle cx="41.5" cy="50" r="4" fill="#4e342e"/><circle cx="40.6" cy="48.7" r="1.5" fill="#fff"/><circle cx="42.5" cy="51" r="0.8" fill="#fff"/><circle cx="58.5" cy="50" r="4" fill="#4e342e"/><circle cx="57.6" cy="48.7" r="1.5" fill="#fff"/><circle cx="59.5" cy="51" r="0.8" fill="#fff"/><path d="M47 55 Q48.5 57.5 50 55 Q51.5 57.5 53 55" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/><path d="M48.2 56.5 Q50 61.5 51.8 56.5 Z" fill="#f06b82" stroke="#4e342e" stroke-width="1.5" stroke-linejoin="round"/></svg>`
   ];
   const trackEl = document.createElement('div');
   trackEl.className = 'chii-runner-track';
   const runnerEl = document.createElement('div');
   runnerEl.className = 'chii-runner';
   let curX = 15;
+  let curIdx = -1;
   function pickRandomRunner() {
-    const svg = chiiList[Math.floor(Math.random() * chiiList.length)];
-    runnerEl.innerHTML = `<div class="chii-runner-inner">${svg}</div>`;
+    let nextIdx = Math.floor(Math.random() * chiiList.length);
+    if (chiiList.length > 1 && nextIdx === curIdx) nextIdx = (nextIdx + 1) % chiiList.length;
+    curIdx = nextIdx;
+    runnerEl.innerHTML = `<div class="chii-runner-inner">${chiiList[curIdx]}</div>`;
   }
   function roamRunner() {
     const nextX = 8 + Math.random() * 76;
@@ -1208,6 +1251,15 @@
     runnerEl.style.left = nextX.toFixed(1) + 'vw';
     runnerEl.style.top = nextY.toFixed(1) + 'vh';
   }
+  runnerEl.addEventListener('click', e => {
+    e.stopPropagation();
+    pickRandomRunner();
+    runnerEl.classList.remove('is-tapped');
+    void runnerEl.offsetWidth;
+    runnerEl.classList.add('is-tapped');
+    setTimeout(() => runnerEl.classList.remove('is-tapped'), 580);
+    roamRunner();
+  });
   pickRandomRunner();
   trackEl.appendChild(runnerEl);
   document.body.appendChild(trackEl);
