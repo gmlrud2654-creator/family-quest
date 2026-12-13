@@ -745,7 +745,7 @@
     { id: 'gb_8', title: '독서 쏙쏙 논술 쑥쑥 초등 고전문학', subject: '국어', publisher: '', grade: '고전문학·논술', pace: 'ahead', status: 'doing', memo: '', updatedAt: 15 },
     { id: 'gb_9', title: '기적의 수학 문장제 3 (초등 2학년)', subject: '수학', publisher: '길벗스쿨', grade: '2학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 14 },
     { id: 'gb_10', title: '도형 학습의 기준 플라토 B3', subject: '수학', publisher: '씨투엠', grade: '2학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 13 },
-    { id: 'gb_11', title: '오늘부터 초등 특별활동 퀴어편', subject: '기타', publisher: '주니어김영사', grade: '어린이 교양', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
+    { id: 'gb_11', title: '오늘부터 초등 독해왕 국어편', subject: '국어', publisher: '주니어김영사', grade: '1~2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
     { id: 'gb_12', title: '세 마리 토끼 잡는 독서 논술 B2', subject: '국어', publisher: 'NE능률', grade: '1~2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 11 },
     { id: 'gb_13', title: '특목고·영재교육원 대비 창의 사고력 NCX 1단계', subject: '수학', publisher: '시매쓰출판', grade: '사고력 수학', pace: 'ahead', status: 'doing', memo: '', updatedAt: 10 },
     { id: 'gb_14', title: '영재 사고력 수학 1031 Pre D (확률과 통계·문제해결)', subject: '수학', publisher: '시매쓰출판', grade: '초1~2 대상', pace: 'current', status: 'doing', memo: '', updatedAt: 9 },
@@ -788,6 +788,21 @@
           localStorage.removeItem(k);
         }
       });
+    }
+    // 오탈자 자동 보정 (기존 기기 저장분 포함)
+    if (state.child === 'gabin') {
+      const gb11Raw = localStorage.getItem('wb_gb_book_gb_11');
+      if (gb11Raw) {
+        try {
+          const obj = JSON.parse(gb11Raw);
+          if (obj.title && obj.title.includes('퀴어편')) {
+            obj.title = '오늘부터 초등 독해왕 국어편';
+            obj.subject = '국어';
+            obj.grade = '1~2학년';
+            localStorage.setItem('wb_gb_book_gb_11', JSON.stringify(obj));
+          }
+        } catch (e) {}
+      }
     }
     const sKey = getSeededKey();
     if (localStorage.getItem(sKey)) return;
