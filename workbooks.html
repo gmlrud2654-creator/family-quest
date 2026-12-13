@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>나연 문제집 리스트</title>
+<title>가족 문제집 리스트</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="나연 문제집">
+<meta name="apple-mobile-web-app-title" content="문제집">
 <meta name="theme-color" content="#2a7f62">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232a7f62'/%3E%3Ctext x='90' y='125' font-size='100' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E📚%3C/text%3E%3C/svg%3E">
@@ -69,6 +69,42 @@
     margin: 0 auto;
   }
 
+  /* 상단 네비 & 아이 선택 탭 */
+  .child-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .child-tab {
+    border: 2px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 12px 14px;
+    border-radius: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: var(--shadow);
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .child-tab:active { transform: scale(0.98); }
+  .child-tab.active.nayeon {
+    border-color: #eb7a95;
+    background: #fff0f3;
+    color: #b82046;
+  }
+  .child-tab.active.gabin {
+    border-color: #1f7a4c;
+    background: #e3f5ea;
+    color: #145935;
+  }
+
   /* 헤더 */
   .header {
     display: flex;
@@ -80,7 +116,7 @@
   .title-box h1 {
     margin: 0;
     font-family: Jua, Pretendard, sans-serif;
-    font-size: 24px;
+    font-size: 23px;
     letter-spacing: -0.02em;
     display: flex;
     align-items: center;
@@ -90,7 +126,6 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    margin-top: 4px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--accent-soft);
@@ -98,6 +133,18 @@
     font-size: 12.5px;
     font-weight: 700;
     border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .back-dash {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
   }
   .add-btn {
     border: none;
@@ -140,27 +187,6 @@
     border-color: var(--accent);
     background: var(--accent-soft);
   }
-  .subj-group {
-    margin-bottom: 18px;
-  }
-  .subj-group-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin: 0 2px 8px;
-    padding-bottom: 4px;
-    border-bottom: 1.5px solid var(--line);
-  }
-  .subj-group-title {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .subj-group-cnt {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-  }
   .stat-label {
     font-size: 12px;
     color: var(--muted);
@@ -176,6 +202,30 @@
   .stat-num.done { color: var(--done-ink); }
   .stat-num.cur { color: var(--current-ink); }
   .stat-num.ahd { color: var(--ahead-ink); }
+
+  /* 메인 뷰 탭 (목록 / 과목별 과거 기록) */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .view-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .view-tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
 
   /* 필터 영역 */
   .controls {
@@ -248,28 +298,27 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
 
-  /* 메인 뷰 탭 (목록 / 과목별 과거 기록) */
-  .view-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 14px;
+  /* 과목별 그룹 묶음 */
+  .subj-group {
+    margin-bottom: 20px;
   }
-  .view-tab {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-family: inherit;
-    font-size: 14px;
+  .subj-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--line);
+  }
+  .subj-group-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .subj-group-cnt {
+    font-size: 12px;
     font-weight: 700;
-    padding: 10px;
-    border-radius: 14px;
-    cursor: pointer;
-  }
-  .view-tab.active {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    color: var(--muted);
   }
 
   /* 문제집 카드 그리드 */
@@ -528,12 +577,22 @@
 </head>
 <body>
 <div class="wrap">
+  <!-- 아이 선택 탭 (나연 / 가빈) -->
+  <div class="child-tabs">
+    <button type="button" class="child-tab active nayeon" data-child="nayeon">
+      🐰 나연 (초3)
+    </button>
+    <button type="button" class="child-tab gabin" data-child="gabin">
+      🐿️ 가빈 (초1)
+    </button>
+  </div>
+
   <div class="header">
     <div class="title-box">
-      <h1>🐰 나연 문제집 리스트</h1>
+      <h1 id="pageTitle">🐰 나연 문제집 리스트</h1>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
-        <div class="grade-pill" style="margin-top:0;">나연 · 초등학교 3학년 (현행 = 3학년)</div>
-        <a href="./" style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-size:12px;font-weight:700;text-decoration:none;">← 대시보드</a>
+        <div class="grade-pill" id="gradePill" style="margin-top:0;">나연 · 초등학교 3학년 (현행 = 3학년)</div>
+        <a href="./" class="back-dash">← 대시보드</a>
       </div>
     </div>
     <button class="add-btn" id="openAddBtn">+ 문제집 추가</button>
@@ -549,11 +608,11 @@
       <div class="stat-num done" id="statDone">0권</div>
     </button>
     <button type="button" class="stat-card" id="cardCur" data-quick="current">
-      <div class="stat-label">🟢 현행 (3학년)</div>
+      <div class="stat-label" id="curLabel">🟢 현행</div>
       <div class="stat-num cur" id="statCur">0권</div>
     </button>
     <button type="button" class="stat-card" id="cardAhd" data-quick="ahead">
-      <div class="stat-label">🟠 선행 (4~6학년)</div>
+      <div class="stat-label" id="ahdLabel">🟠 선행</div>
       <div class="stat-num ahd" id="statAhd">0권</div>
     </button>
   </div>
@@ -590,7 +649,7 @@
       <input type="hidden" id="editId">
       <div class="field">
         <label for="fTitle">문제집 이름 *</label>
-        <input id="fTitle" type="text" placeholder="예: 디딤돌 초등수학 기본+응용 3-2" required>
+        <input id="fTitle" type="text" placeholder="예: 디딤돌 초등수학 기본+응용" required>
       </div>
       <div class="row-2">
         <div class="field">
@@ -611,13 +670,13 @@
       <div class="row-2">
         <div class="field">
           <label for="fGrade">문제집 학년/단계</label>
-          <input id="fGrade" type="text" placeholder="예: 3학년 2학기, 4학년 1학기" value="3학년">
+          <input id="fGrade" type="text" placeholder="예: 3학년 2학기 / 1학년">
         </div>
         <div class="field">
           <label for="fPace">구분 (현행/선행)</label>
           <select id="fPace">
-            <option value="current">현행 (3학년)</option>
-            <option value="ahead">선행 (4학년 이상)</option>
+            <option value="current">현행</option>
+            <option value="ahead">선행</option>
           </select>
         </div>
       </div>
@@ -644,53 +703,108 @@
 
 <script>
 (function () {
-  const PREFIX = 'wb_book_';
-  const SEEDED_KEY = 'wb_seeded_v1';
   const SUBJECTS = ['전체', '국어', '수학', '영어', '사회·과학', '기타'];
 
-  const INITIAL_BOOKS = [
-    { id: 'b_1', title: '초등 분수 개념이 먼저다 3', subject: '수학', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 22 },
-    { id: 'b_2', title: '뿌리깊은 초등국어 독해력 비문학편 5단계', subject: '국어', publisher: '마더텅', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 21 },
-    { id: 'b_3', title: 'EBS 만점왕 수학 3-2', subject: '수학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 20 },
-    { id: 'b_4', title: '빠르고 편한 수학 11 (약수·나눗셈)', subject: '수학', publisher: '세빛에듀', grade: '5학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 19 },
-    { id: 'b_5', title: '빠작 초등국어 문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 18 },
-    { id: 'b_6', title: '왕수학 기본편 초등 4-2', subject: '수학', publisher: '에듀왕', grade: '4학년 2학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 17 },
-    { id: 'b_7', title: 'EBS 만점왕 국어 3-2', subject: '국어', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 16 },
-    { id: 'b_8', title: '주산 브레인셈 암산 8급-가', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 15 },
-    { id: 'b_9', title: '초등 국어 문법이 쓰기다 1', subject: '국어', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 14 },
-    { id: 'b_10', title: '하이탑 초등 과학 3-2', subject: '사회·과학', publisher: '동아출판', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 13 },
-    { id: 'b_11', title: '세 마리 토끼 잡는 독서 논술 C3', subject: '국어', publisher: 'NE능률', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
-    { id: 'b_12', title: 'EBS 만점왕 과학 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 11 },
-    { id: 'b_13', title: 'EBS 만점왕 사회 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 10 },
-    { id: 'b_14', title: '빠작 초등국어 비문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 9 },
-    { id: 'b_15', title: '주산 브레인셈 암산 9급', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 8 },
-    { id: 'b_16', title: '최상위 수학 S 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 7 },
-    { id: 'b_17', title: '최상위 수학 S 복습책 4-1', subject: '수학', publisher: '디딤돌', grade: '4학년 1학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 6 },
-    { id: 'b_18', title: '초등학생을 위한 교과서 위인 읽기', subject: '국어', publisher: '', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 5 },
-    { id: 'b_19', title: '큰별쌤 최태성의 한국사 하루 한 장 2 (고려~조선 전기)', subject: '사회·과학', publisher: '', grade: '한국사', pace: 'current', status: 'doing', memo: '', updatedAt: 4 },
-    { id: 'b_20', title: '생각대로 써지는 초등 경제 논술', subject: '사회·과학', publisher: '', grade: '경제·논술', pace: 'current', status: 'doing', memo: '', updatedAt: 3 },
-    { id: 'b_21', title: '최상위 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 2 },
-    { id: 'b_22', title: '점프 왕수학 초등 3-2', subject: '수학', publisher: '에듀왕', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 1 },
-    { id: 'b_23', title: '뿌리깊은 초등국어 독해력 문학편 4단계', subject: '국어', publisher: '마더텅', grade: '4·5학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 },
-    { id: 'b_24', title: '창의 사고력수학 팩토 3항 B', subject: '수학', publisher: '매스티안', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: -1 }
+  const NAYEON_BOOKS = [
+    { id: 'b_1', title: '초등 분수 개념이 먼저다 3', subject: '수학', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 26 },
+    { id: 'b_2', title: '뿌리깊은 초등국어 독해력 비문학편 5단계', subject: '국어', publisher: '마더텅', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 25 },
+    { id: 'b_3', title: 'EBS 만점왕 수학 3-2', subject: '수학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 24 },
+    { id: 'b_4', title: '빠르고 편한 수학 11 (약수·나눗셈)', subject: '수학', publisher: '세빛에듀', grade: '5학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 23 },
+    { id: 'b_5', title: '빠작 초등국어 문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 22 },
+    { id: 'b_6', title: '왕수학 기본편 초등 4-2', subject: '수학', publisher: '에듀왕', grade: '4학년 2학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 21 },
+    { id: 'b_7', title: 'EBS 만점왕 국어 3-2', subject: '국어', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 20 },
+    { id: 'b_25', title: '용선생 15분 한국사 독해 3 (조선 시대)', subject: '사회·과학', publisher: '사회평론', grade: '한국사', pace: 'current', status: 'doing', memo: '', updatedAt: 19 },
+    { id: 'b_8', title: '주산 브레인셈 암산 8급-가', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 18 },
+    { id: 'b_26', title: '도형 학습의 기준 플라토 D1', subject: '수학', publisher: '씨투엠', grade: '4학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 17 },
+    { id: 'b_9', title: '초등 국어 문법이 쓰기다 1', subject: '국어', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 16 },
+    { id: 'b_10', title: '하이탑 초등 과학 3-2', subject: '사회·과학', publisher: '동아출판', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 15 },
+    { id: 'b_11', title: '세 마리 토끼 잡는 독서 논술 C3', subject: '국어', publisher: 'NE능률', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 14 },
+    { id: 'b_12', title: 'EBS 만점왕 과학 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 13 },
+    { id: 'b_13', title: 'EBS 만점왕 사회 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
+    { id: 'b_14', title: '빠작 초등국어 비문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 11 },
+    { id: 'b_15', title: '주산 브레인셈 암산 9급', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 10 },
+    { id: 'b_16', title: '최상위 수학 S 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 9 },
+    { id: 'b_17', title: '최상위 수학 S 복습책 4-1', subject: '수학', publisher: '디딤돌', grade: '4학년 1학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 8 },
+    { id: 'b_18', title: '초등학생을 위한 교과서 위인 읽기', subject: '국어', publisher: '', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 7 },
+    { id: 'b_19', title: '큰별쌤 최태성의 한국사 하루 한 장 2 (고려~조선 전기)', subject: '사회·과학', publisher: '미래엔', grade: '한국사', pace: 'current', status: 'doing', memo: '', updatedAt: 6 },
+    { id: 'b_20', title: '생각대로 써지는 초등 경제 논술', subject: '사회·과학', publisher: '', grade: '경제·논술', pace: 'current', status: 'doing', memo: '', updatedAt: 5 },
+    { id: 'b_21', title: '최상위 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 4 },
+    { id: 'b_22', title: '점프 왕수학 초등 3-2', subject: '수학', publisher: '에듀왕', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 3 },
+    { id: 'b_23', title: '뿌리깊은 초등국어 독해력 4단계 도약편', subject: '국어', publisher: '마더텅', grade: '3·4학년 대상', pace: 'current', status: 'doing', memo: '', updatedAt: 2 },
+    { id: 'b_24', title: '창의 사고력수학 팩토 3항 B', subject: '수학', publisher: '매스티안', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 1 }
   ];
 
+  const GABIN_BOOKS = [
+    { id: 'gb_1', title: '초등사고력 수학 1031 입문 B (도형·측정)', subject: '수학', publisher: '시매쓰출판', grade: '1~2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 22 },
+    { id: 'gb_2', title: 'EBS 만점왕 국어 3-1', subject: '국어', publisher: 'EBS', grade: '3학년 1학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 21 },
+    { id: 'gb_3', title: '하루 한 장 한자 4편 (초등 2-2 / 6급 II)', subject: '국어', publisher: '미래엔', grade: '2학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 20 },
+    { id: 'gb_4', title: '초등 코어 교과 학습서 전과목 단원평가 3-1', subject: '기타', publisher: '미래엔', grade: '3학년 1학기', pace: 'ahead', status: 'doing', memo: '국어·수학·사회·과학 전과목', updatedAt: 19 },
+    { id: 'gb_5', title: '상위권의 기준 최상위 수학 S 초등 3-1', subject: '수학', publisher: '디딤돌', grade: '3학년 1학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 18 },
+    { id: 'gb_6', title: '기적의 계산법 응용 UP 4 (초등 2학년)', subject: '수학', publisher: '길벗스쿨', grade: '2학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 17 },
+    { id: 'gb_7', title: '창의 사고력 수학 팩토 탐구 2C (초등)', subject: '수학', publisher: '매스티안', grade: '2학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 16 },
+    { id: 'gb_8', title: '독서 쏙쏙 논술 쑥쑥 초등 고전문학', subject: '국어', publisher: '', grade: '고전문학·논술', pace: 'ahead', status: 'doing', memo: '', updatedAt: 15 },
+    { id: 'gb_9', title: '기적의 수학 문장제 3 (초등 2학년)', subject: '수학', publisher: '길벗스쿨', grade: '2학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 14 },
+    { id: 'gb_10', title: '도형 학습의 기준 플라토 B3', subject: '수학', publisher: '씨투엠', grade: '2학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 13 },
+    { id: 'gb_11', title: '오늘부터 초등 특별활동 퀴어편', subject: '기타', publisher: '주니어김영사', grade: '어린이 교양', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
+    { id: 'gb_12', title: '세 마리 토끼 잡는 독서 논술 B2', subject: '국어', publisher: 'NE능률', grade: '1~2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 11 },
+    { id: 'gb_13', title: '특목고·영재교육원 대비 창의 사고력 NCX 1단계', subject: '수학', publisher: '시매쓰출판', grade: '사고력 수학', pace: 'ahead', status: 'doing', memo: '', updatedAt: 10 },
+    { id: 'gb_14', title: '영재 사고력 수학 1031 Pre D (확률과 통계·문제해결)', subject: '수학', publisher: '시매쓰출판', grade: '초1~2 대상', pace: 'current', status: 'doing', memo: '', updatedAt: 9 },
+    { id: 'gb_15', title: '뿌리깊은 초등국어 독해력 3단계', subject: '국어', publisher: '마더텅', grade: '3·4학년 대상', pace: 'ahead', status: 'doing', memo: '', updatedAt: 8 },
+    { id: 'gb_16', title: '뿌리깊은 초등국어 독해력 2단계', subject: '국어', publisher: '마더텅', grade: '1·2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 7 },
+    { id: 'gb_17', title: '초끌 문장 학습 + 글쓰기 2단계', subject: '국어', publisher: '메가스터디', grade: '1·2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 6 },
+    { id: 'gb_18', title: '빠작 초등국어 비문학 독해 2단계', subject: '국어', publisher: '동아출판', grade: '1·2학년', pace: 'current', status: 'doing', memo: '', updatedAt: 5 },
+    { id: 'gb_19', title: '상위권 수학 960 B단계 (121~180)', subject: '수학', publisher: '시매쓰출판', grade: '초2 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 4 }
+  ];
+
+  let state = {
+    child: sessionStorage.getItem('wb_active_child') || 'nayeon',
+    view: sessionStorage.getItem('wb_view') || 'all',
+    subject: sessionStorage.getItem('wb_subj') || '전체',
+    status: sessionStorage.getItem('wb_status') || 'all',
+    pace: sessionStorage.getItem('wb_pace') || 'all',
+    confirmDelId: null
+  };
+
+  function getPrefix() {
+    return state.child === 'gabin' ? 'wb_gb_book_' : 'wb_ny_book_';
+  }
+  function getSeededKey() {
+    return state.child === 'gabin' ? 'wb_seeded_gb_v2' : 'wb_seeded_ny_v2';
+  }
+  function getInitialList() {
+    return state.child === 'gabin' ? GABIN_BOOKS : NAYEON_BOOKS;
+  }
+
   function seedIfNeeded() {
-    if (localStorage.getItem(SEEDED_KEY)) return;
-    const hasAny = Object.keys(localStorage).some(k => k.startsWith(PREFIX));
-    if (!hasAny) {
-      INITIAL_BOOKS.forEach(b => {
-        localStorage.setItem(PREFIX + b.id, JSON.stringify(b));
+    // 예전 접두사(wb_book_)에 저장된 나연이 책이 있으면 wb_ny_book_으로 옮겨 이어받기
+    if (state.child === 'nayeon') {
+      Object.keys(localStorage).forEach(k => {
+        if (k.startsWith('wb_book_')) {
+          const newKey = 'wb_ny_book_' + k.slice('wb_book_'.length);
+          if (!localStorage.getItem(newKey)) {
+            localStorage.setItem(newKey, localStorage.getItem(k));
+          }
+          localStorage.removeItem(k);
+        }
       });
     }
-    localStorage.setItem(SEEDED_KEY, '1');
+    const sKey = getSeededKey();
+    if (localStorage.getItem(sKey)) return;
+    const pfx = getPrefix();
+    getInitialList().forEach(b => {
+      if (!localStorage.getItem(pfx + b.id)) {
+        localStorage.setItem(pfx + b.id, JSON.stringify(b));
+      }
+    });
+    localStorage.setItem(sKey, '1');
   }
 
   function loadBooks() {
+    const pfx = getPrefix();
     const list = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith(PREFIX)) {
+      if (k && k.startsWith(pfx)) {
         try {
           const item = JSON.parse(localStorage.getItem(k));
           if (item && item.id) list.push(item);
@@ -702,20 +816,12 @@
   }
 
   function saveBook(book) {
-    localStorage.setItem(PREFIX + book.id, JSON.stringify(book));
+    localStorage.setItem(getPrefix() + book.id, JSON.stringify(book));
   }
 
   function deleteBook(id) {
-    localStorage.removeItem(PREFIX + id);
+    localStorage.removeItem(getPrefix() + id);
   }
-
-  let state = {
-    view: sessionStorage.getItem('wb_view') || 'all',
-    subject: sessionStorage.getItem('wb_subj') || '전체',
-    status: sessionStorage.getItem('wb_status') || 'all',
-    pace: sessionStorage.getItem('wb_pace') || 'all',
-    confirmDelId: null
-  };
 
   function esc(str) {
     return String(str || '')
@@ -726,7 +832,22 @@
   }
 
   function render() {
+    seedIfNeeded();
     const books = loadBooks();
+    const isGabin = state.child === 'gabin';
+
+    // 타이틀 & 학년 표시
+    document.getElementById('pageTitle').textContent = isGabin ? '🐿️ 가빈 문제집 리스트' : '🐰 나연 문제집 리스트';
+    document.getElementById('gradePill').textContent = isGabin
+      ? '가빈 · 초등학교 1학년 (현행 = 1학년)'
+      : '나연 · 초등학교 3학년 (현행 = 3학년)';
+    document.getElementById('curLabel').textContent = isGabin ? '🟢 현행 (1학년)' : '🟢 현행 (3학년)';
+    document.getElementById('ahdLabel').textContent = isGabin ? '🟠 선행 (2~4학년)' : '🟠 선행 (4~6학년)';
+
+    // 아이 선택 탭
+    document.querySelectorAll('.child-tab').forEach(tab => {
+      tab.classList.toggle('active', tab.dataset.child === state.child);
+    });
 
     const doing = books.filter(b => b.status === 'doing');
     const done = books.filter(b => b.status === 'done');
@@ -763,7 +884,7 @@
     if (state.view === 'archive') {
       const doneBooks = books.filter(b => b.status === 'done');
       if (!doneBooks.length) {
-        main.innerHTML = '<div class="empty">아직 완료로 표시한 과거 문제집이 없어요.<br>문제집 카드에서 <b>완료로 표시</b>를 누르면 과목별로 여기에 차곡차곡 모여요!</div>';
+        main.innerHTML = '<div class="empty">아직 완료로 표시한 문제집이 없어요.<br>문제집 카드에서 <b>완료로 표시</b>를 누르면 과목별로 여기에 모여요!</div>';
         return;
       }
       const order = ['국어', '수학', '영어', '사회·과학', '기타'];
@@ -860,7 +981,23 @@
     }).join('');
   }
 
-  // 상단 요약 카드 클릭 → 바로 필터 전환 (다시 누르면 전체로 복귀)
+  // 아이 전환 탭 클릭
+  document.querySelectorAll('.child-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      state.child = tab.dataset.child;
+      sessionStorage.setItem('wb_active_child', state.child);
+      state.subject = '전체';
+      sessionStorage.setItem('wb_subj', '전체');
+      state.status = 'all';
+      sessionStorage.setItem('wb_status', 'all');
+      state.pace = 'all';
+      sessionStorage.setItem('wb_pace', 'all');
+      state.confirmDelId = null;
+      render();
+    });
+  });
+
+  // 상단 요약 카드 클릭 → 필터
   document.querySelectorAll('[data-quick]').forEach(card => {
     card.addEventListener('click', () => {
       const q = card.dataset.quick;
@@ -878,7 +1015,6 @@
     });
   });
 
-  // 이벤트
   document.querySelectorAll('.view-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       state.view = btn.dataset.view;
@@ -919,7 +1055,7 @@
     const toggleBtn = e.target.closest('[data-toggle]');
     if (toggleBtn) {
       const id = toggleBtn.dataset.toggle;
-      const raw = localStorage.getItem(PREFIX + id);
+      const raw = localStorage.getItem(getPrefix() + id);
       if (raw) {
         const book = JSON.parse(raw);
         book.status = book.status === 'done' ? 'doing' : 'done';
@@ -934,7 +1070,7 @@
     const editBtn = e.target.closest('[data-edit]');
     if (editBtn) {
       const id = editBtn.dataset.edit;
-      const raw = localStorage.getItem(PREFIX + id);
+      const raw = localStorage.getItem(getPrefix() + id);
       if (raw) openModal(JSON.parse(raw));
       return;
     }
@@ -957,12 +1093,13 @@
   const form = document.getElementById('bookForm');
 
   function openModal(book) {
-    document.getElementById('modalTitle').textContent = book ? '문제집 수정' : '새 문제집 추가';
+    const isGabin = state.child === 'gabin';
+    document.getElementById('modalTitle').textContent = book ? '문제집 수정' : (isGabin ? '🐿️ 가빈이 문제집 추가' : '🐰 나연이 문제집 추가');
     document.getElementById('editId').value = book ? book.id : '';
     document.getElementById('fTitle').value = book ? book.title : '';
     document.getElementById('fSubject').value = book ? book.subject : '수학';
     document.getElementById('fPublisher').value = book ? (book.publisher || '') : '';
-    document.getElementById('fGrade').value = book ? (book.grade || '3학년') : '3학년';
+    document.getElementById('fGrade').value = book ? (book.grade || (isGabin ? '1학년' : '3학년')) : (isGabin ? '1학년' : '3학년');
     document.getElementById('fPace').value = book ? book.pace : 'current';
     document.getElementById('fStatus').value = book ? book.status : 'doing';
     document.getElementById('fMemo').value = book ? (book.memo || '') : '';
@@ -984,7 +1121,7 @@
       title: document.getElementById('fTitle').value.trim(),
       subject: document.getElementById('fSubject').value,
       publisher: document.getElementById('fPublisher').value.trim(),
-      grade: document.getElementById('fGrade').value.trim() || '3학년',
+      grade: document.getElementById('fGrade').value.trim() || (state.child === 'gabin' ? '1학년' : '3학년'),
       pace: document.getElementById('fPace').value,
       status: document.getElementById('fStatus').value,
       memo: document.getElementById('fMemo').value.trim(),
@@ -996,7 +1133,6 @@
     render();
   });
 
-  seedIfNeeded();
   render();
 })();
 </script>
