@@ -1293,6 +1293,24 @@ body{
   display:flex; flex-direction:column; align-items:center; gap:4px;
   animation:xmasMascotPop 1.65s cubic-bezier(.22,1,.36,1) forwards;
 }
+/* 🐾 화면 전체를 자유롭게 뛰어다니는 치이카와 친구 */
+.chii-runner-track{
+  position:fixed; inset:0; pointer-events:none; z-index:9990; overflow:hidden;
+}
+.chii-runner{
+  position:absolute; left:15vw; top:70vh; width:64px; height:64px;
+  will-change:left, top, transform;
+  transition:left 3.2s cubic-bezier(.42,.08,.58,.92), top 3.2s cubic-bezier(.42,.08,.58,.92);
+}
+.chii-runner-inner{
+  width:100%; height:100%;
+  animation:chiiHop 0.44s ease-in-out infinite alternate;
+  filter:drop-shadow(0 5px 10px rgba(89,62,50,.24));
+}
+@keyframes chiiHop{
+  0%{transform:translateY(0) rotate(-4deg)}
+  100%{transform:translateY(-14px) rotate(4deg)}
+}
 .xmas-pop-bubble{
   background:#fffdf9; border:2px solid #593e32; border-radius:16px; padding:4px 11px;
   font-size:12.5px; font-weight:900; color:#593e32; white-space:nowrap;
@@ -1433,8 +1451,10 @@ body{
       <button class="pill-btn hidden" id="ledgerBtn" style="display:none">📊 적립 내역</button>
       <button class="pill-btn study-timer-btn hidden" id="studyTimerBtn" style="display:none" aria-label="공부 타이머 열기" title="공부한 시간을 스탑워치·타이머로 재고 기록해요">⏱️ 공부 타이머</button>
       <button class="pill-btn" id="bgmBtn" aria-pressed="false" aria-label="공부 크리스마스 음악 켜기/끄기" title="공부할 때 듣기 좋은 잔잔한 크리스마스 피아노 BGM">🎵 공부 음악 꺼짐</button>
-      <a class="btn-chip pill-btn" id="workbooksBtn" href="workbooks.html?child=nayeon" aria-label="나연 문제집 리스트 열기" title="🐰 나연이 초3 현행·선행 문제집 리스트를 열어요">🐰 나연 문제집</a>
-      <a class="btn-chip pill-btn" id="workbooksGabinBtn" href="workbooks.html?child=gabin" aria-label="가빈 문제집 리스트 열기" title="🐿️ 가빈이 초1 현행·선행 문제집 리스트를 열어요">🐿️ 가빈 문제집</a>
+      <span style="display:inline-flex; gap:6px; flex-wrap:nowrap; align-items:center;">
+        <a class="btn-chip pill-btn" id="workbooksBtn" href="workbooks.html?child=nayeon" aria-label="나연 문제집 리스트 열기" title="🐰 나연이 초3 현행·선행 문제집 리스트를 열어요">🐰 나연 문제집</a>
+        <a class="btn-chip pill-btn" id="workbooksGabinBtn" href="workbooks.html?child=gabin" aria-label="가빈 문제집 리스트 열기" title="🐿️ 가빈이 초1 현행·선행 문제집 리스트를 열어요">🐿️ 가빈 문제집</a>
+      </span>
       <a class="btn-chip pill-btn drive-audio-btn" id="driveAudioBtn" href="https://drive.google.com/drive/mobile/folders/1eYl7tKheYg6qFe1nndDyNE4ul9sWdA73?usp=drive_link" target="_blank" rel="noopener noreferrer" aria-label="영어학원 음원 폴더 열기" title="영어학원 음원을 들을 수 있는 드라이브 폴더를 새 창으로 열어요">🎧 영어학원 음원</a>
       <button class="pill-btn" id="shopJumpBtn">🎁 보너스 상점</button>
       <button class="pill-btn" id="adminBtn">🔒 설정 잠금</button>
@@ -5932,6 +5952,27 @@ renderAll();
       popRandomChii();
     }
   });
+
+  // 🐾 대시보드 화면 전체를 자유롭게 뛰어다니는 치이카와 친구
+  const trackEl = document.createElement('div');
+  trackEl.className = 'chii-runner-track';
+  const runnerEl = document.createElement('div');
+  runnerEl.className = 'chii-runner';
+  let curX = 15;
+  const pick = mascots[Math.floor(Math.random() * mascots.length)];
+  runnerEl.innerHTML = `<div class="chii-runner-inner">${pick.svg}</div>`;
+  function roamRunner() {
+    const nextX = 8 + Math.random() * 76;
+    const nextY = 10 + Math.random() * 76;
+    runnerEl.style.transform = nextX < curX ? 'scaleX(-1)' : 'scaleX(1)';
+    curX = nextX;
+    runnerEl.style.left = nextX.toFixed(1) + 'vw';
+    runnerEl.style.top = nextY.toFixed(1) + 'vh';
+  }
+  trackEl.appendChild(runnerEl);
+  document.body.appendChild(trackEl);
+  setTimeout(roamRunner, 80);
+  setInterval(roamRunner, 3400);
 })();
 </script>
 </body>

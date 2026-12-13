@@ -574,41 +574,32 @@
     cursor: pointer;
   }
 
-  /* 🐾 화면 속을 뛰어다니는 치이카와 친구 */
+  /* 🐾 화면 전체를 자유롭게 뛰어다니는 치이카와 친구 */
   .chii-runner-track {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    height: 76px;
+    inset: 0;
     pointer-events: none;
     z-index: 60;
     overflow: hidden;
   }
   .chii-runner {
     position: absolute;
-    bottom: 0;
+    left: 15vw;
+    top: 70vh;
     width: 64px;
     height: 64px;
-    will-change: transform;
-    animation: chiiPatrol 14s linear infinite;
+    will-change: left, top, transform;
+    transition: left 3.2s cubic-bezier(.42,.08,.58,.92), top 3.2s cubic-bezier(.42,.08,.58,.92);
   }
   .chii-runner-inner {
     width: 100%;
     height: 100%;
-    animation: chiiHop 0.46s ease-in-out infinite alternate;
-    filter: drop-shadow(0 4px 8px rgba(89, 62, 50, 0.22));
-  }
-  @keyframes chiiPatrol {
-    0%   { left: 6vw; transform: scaleX(1); }
-    48%  { left: calc(94vw - 64px); transform: scaleX(1); }
-    50%  { left: calc(94vw - 64px); transform: scaleX(-1); }
-    98%  { left: 6vw; transform: scaleX(-1); }
-    100% { left: 6vw; transform: scaleX(1); }
+    animation: chiiHop 0.44s ease-in-out infinite alternate;
+    filter: drop-shadow(0 5px 10px rgba(89, 62, 50, 0.24));
   }
   @keyframes chiiHop {
-    0%   { transform: translateY(0) rotate(-3deg); }
-    100% { transform: translateY(-13px) rotate(3deg); }
+    0%   { transform: translateY(0) rotate(-4deg); }
+    100% { transform: translateY(-14px) rotate(4deg); }
   }
 </style>
 </head>
@@ -1204,15 +1195,26 @@
   trackEl.className = 'chii-runner-track';
   const runnerEl = document.createElement('div');
   runnerEl.className = 'chii-runner';
+  let curX = 15;
   function pickRandomRunner() {
     const svg = chiiList[Math.floor(Math.random() * chiiList.length)];
     runnerEl.innerHTML = `<div class="chii-runner-inner">${svg}</div>`;
   }
+  function roamRunner() {
+    const nextX = 8 + Math.random() * 76;
+    const nextY = 10 + Math.random() * 76;
+    runnerEl.style.transform = nextX < curX ? 'scaleX(-1)' : 'scaleX(1)';
+    curX = nextX;
+    runnerEl.style.left = nextX.toFixed(1) + 'vw';
+    runnerEl.style.top = nextY.toFixed(1) + 'vh';
+  }
   pickRandomRunner();
   trackEl.appendChild(runnerEl);
   document.body.appendChild(trackEl);
+  setTimeout(roamRunner, 80);
+  setInterval(roamRunner, 3400);
   document.querySelectorAll('.child-tab').forEach(tab => {
-    tab.addEventListener('click', pickRandomRunner);
+    tab.addEventListener('click', () => { pickRandomRunner(); roamRunner(); });
   });
 })();
 </script>
