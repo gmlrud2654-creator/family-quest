@@ -1474,6 +1474,7 @@ body{
       <button class="pill-btn" id="shopJumpBtn">🎁 보너스 상점</button>
       <button class="pill-btn" id="adminBtn">🔒 설정 잠금</button>
       <button class="pill-btn hidden" id="changePinBtn">🔑 PIN 변경</button>
+      <button class="pill-btn hidden" id="changeAccountPwBtn" title="현재 로그인된 가족 계정의 비밀번호를 바로 바꿔요">🔐 계정 비번 변경</button>
       <button class="pill-btn hidden" id="childPinsBtn" aria-label="아이들 상점 비밀번호 보기·바꾸기" title="🐰 나연·🐿️ 가빈이 상점에서 교환할 때 쓰는 비밀번호를 보고 바꿔요 (엄마·아빠 전용)">🔐 아이들 상점 비밀번호</button>
       <button class="pill-btn hidden" id="screensaverBtn" style="display:none">🌙 대기화면</button>
       <button class="pill-btn ghost" id="logoutBtn">로그아웃</button>
@@ -1847,7 +1848,7 @@ body{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updatePassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -3582,6 +3583,7 @@ function renderAdmin() {
   btn.textContent = isAdminUnlocked ? '🔓 관리자 모드' : '🔒 설정 잠금';
   btn.classList.toggle('on', isAdminUnlocked);
   $('changePinBtn').classList.toggle('hidden', !isAdminUnlocked);
+  if ($('changeAccountPwBtn')) $('changeAccountPwBtn').classList.toggle('hidden', !isAdminUnlocked);
   if ($('childPinsBtn')) $('childPinsBtn').classList.toggle('hidden', !isAdminUnlocked);
   renderNotice();
   renderBackupList();   /* 💾 백업 복원 카드는 관리자 모드에서만 보여요 */
@@ -3647,6 +3649,48 @@ async function changePin() {
   renderAdmin();
   save();
   toast('🔑 새 비밀번호로 바꿨어요', 'good');
+}
+
+function openAccountPwModal() {
+  if (!requireAdmin()) return;
+  const user = auth && auth.currentUser ? auth.currentUser : null;
+  if (!user) { toast('먼저 로그인해 주세요.', 'warn'); return; }
+  if (document.querySelector('.modal-backdrop')) return;
+  $('modalRoot').innerHTML =
+    '<div class="modal-backdrop"><div class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="accPwTitle">' +
+      '<h2 id="accPwTitle" style="justify-content:center">🔐 계정 비밀번호 변경</h2>' +
+      '<div class="modal-sub">현재 로그인된 이메일: <b>' + esc(user.email || '') + '</b></div>' +
+      '<div class="pin-field"><label>새 로그인 비밀번호 (6자 이상)</label><input id="accPwNew" type="password" minlength="6" placeholder="6자 이상" autocomplete="new-password"></div>' +
+      '<p class="pin-msg" id="accPwMsg">바꾸면 다음 로그인부터 새 비밀번호로 들어가요</p>' +
+      '<div class="modal-actions"><button class="btn" data-acc-no>취소</button><button class="btn primary" data-acc-yes>변경하기</button></div>' +
+    '</div></div>';
+  const root = $('modalRoot');
+  const inp = root.querySelector('#accPwNew');
+  setTimeout(() => { if (inp) inp.focus(); }, 60);
+  const submit = async () => {
+    const pw = inp ? inp.value : '';
+    const msg = root.querySelector('#accPwMsg');
+    if (pw.length < 6) {
+      if (msg) { msg.className = 'pin-msg err'; msg.textContent = '비밀번호는 6자 이상으로 입력해 주세요.'; }
+      return;
+    }
+    try {
+      if (msg) { msg.className = 'pin-msg'; msg.textContent = '변경 중…'; }
+      await updatePassword(user, pw);
+      closeModal();
+      toast('🔐 로그인 비밀번호가 변경되었어요!', 'good');
+    } catch (e) {
+      if (msg) {
+        msg.className = 'pin-msg err';
+        msg.textContent = (e && e.code === 'auth/requires-recent-login')
+          ? '보안을 위해 한 번 로그아웃 후 다시 로그인해서 바로 변경해 주세요.'
+          : (e && e.message ? e.message : '변경에 실패했어요.');
+      }
+    }
+  };
+  root.querySelector('[data-acc-yes]').addEventListener('click', submit);
+  root.querySelector('[data-acc-no]').addEventListener('click', closeModal);
+  if (inp) inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 }
 
 /* ---------------- 🔐 아이들 상점 비밀번호 (엄마·아빠 전용) ---------------- */
@@ -5862,6 +5906,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'changePinBtn') { changePin(); return; }
+  if (t.id === 'changeAccountPwBtn') { openAccountPwModal(); return; }
   if (t.id === 'childPinsBtn') { openChildPins(); return; }
 });
 
