@@ -936,7 +936,7 @@
             <div class="badges">
               <span class="badge b-subj">${esc(b.subject)}</span>
               <span class="badge ${b.pace === 'ahead' ? 'b-ahd' : 'b-cur'}">${b.pace === 'ahead' ? '선행' : '현행'}</span>
-              <span class="badge ${isDone ? 'b-done' : 'b-doing'}">${isDone ? '✅ 완료' : '✏️ 진행중'}</span>
+              <span class="badge ${isDone ? 'b-done' : 'b-doing'}" data-toggle="${esc(b.id)}" style="cursor:pointer;" title="눌러서 진행중/완료 바꾸기">${isDone ? '✅ 완료' : '✏️ 진행중'}</span>
               ${b.grade ? `<span class="badge b-grade">${esc(b.grade)}</span>` : ''}
             </div>
           </div>
@@ -1005,10 +1005,14 @@
       sessionStorage.setItem('wb_view', 'all');
       if (q === 'doing' || q === 'done') {
         state.status = state.status === q ? 'all' : q;
+        state.pace = 'all';
         sessionStorage.setItem('wb_status', state.status);
+        sessionStorage.setItem('wb_pace', 'all');
       } else if (q === 'current' || q === 'ahead') {
         state.pace = state.pace === q ? 'all' : q;
+        state.status = 'all';
         sessionStorage.setItem('wb_pace', state.pace);
+        sessionStorage.setItem('wb_status', 'all');
       }
       state.confirmDelId = null;
       render();
