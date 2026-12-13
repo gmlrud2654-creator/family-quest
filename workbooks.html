@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>문제집 리스트</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="문제집">
+<meta name="theme-color" content="#2a7f62">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%232a7f62'/%3E%3Ctext x='90' y='125' font-size='100' text-anchor='middle'%3E📚%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='80' font-size='80'%3E📚%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #faf7f2;
+    --surface: #ffffff;
+    --surface-2: #f4efe6;
+    --ink: #2b2420;
+    --ink-2: #5c5049;
+    --muted: #8c7e75;
+    --line: #e7dfd3;
+    --accent: #2a7f62;
+    --accent-soft: #e3f3ec;
+    --current-bg: #e2f4ea;
+    --current-ink: #1b6b46;
+    --ahead-bg: #fff0db;
+    --ahead-ink: #b85d00;
+    --done-bg: #ece8f8;
+    --done-ink: #5a439c;
+    --doing-bg: #e4f0ff;
+    --doing-ink: #1f5ca8;
+    --danger: #c93b4b;
+    --shadow: 0 6px 20px rgba(43, 36, 32, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181512;
+      --surface: #231f1b;
+      --surface-2: #2d2823;
+      --ink: #f3ede5;
+      --ink-2: #cdc3b8;
+      --muted: #9a8f85;
+      --line: #3a332c;
+      --accent: #4fb38e;
+      --accent-soft: #1d382d;
+      --current-bg: #1d3b2c;
+      --current-ink: #7ee0ae;
+      --ahead-bg: #422c14;
+      --ahead-ink: #ffb668;
+      --done-bg: #2e2645;
+      --done-ink: #c6b5ff;
+      --doing-bg: #1c314d;
+      --doing-ink: #89beff;
+      --danger: #f06e7c;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 16px 14px calc(88px + env(safe-area-inset-bottom));
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* 헤더 */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .title-box h1 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .grade-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+  .add-btn {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 15px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent);
+    flex-shrink: 0;
+  }
+  .add-btn:active { transform: scale(0.97); }
+
+  /* 한눈에 보기 요약 바 */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 480px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 11px 12px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .stat-card:active { transform: scale(0.98); }
+  .stat-card.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .subj-group {
+    margin-bottom: 18px;
+  }
+  .subj-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 2px 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--line);
+  }
+  .subj-group-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .subj-group-cnt {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .stat-num {
+    margin-top: 2px;
+    font-size: 21px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-num.doing { color: var(--doing-ink); }
+  .stat-num.done { color: var(--done-ink); }
+  .stat-num.cur { color: var(--current-ink); }
+  .stat-num.ahd { color: var(--ahead-ink); }
+
+  /* 필터 영역 */
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+  .sub-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    gap: 2px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+
+  /* 메인 뷰 탭 (목록 / 과목별 과거 기록) */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .view-tab {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px;
+    border-radius: 14px;
+    cursor: pointer;
+  }
+  .view-tab.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  /* 문제집 카드 그리드 */
+  .book-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .book-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .book-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+  }
+  .book-card.is-done {
+    opacity: 0.92;
+    background: color-mix(in srgb, var(--surface) 92%, var(--done-bg));
+  }
+  .book-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 7px;
+  }
+  .b-subj { background: var(--surface-2); color: var(--ink-2); }
+  .b-cur { background: var(--current-bg); color: var(--current-ink); }
+  .b-ahd { background: var(--ahead-bg); color: var(--ahead-ink); }
+  .b-doing { background: var(--doing-bg); color: var(--doing-ink); }
+  .b-done { background: var(--done-bg); color: var(--done-ink); }
+  .b-grade {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .book-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .book-meta {
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .book-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+  }
+  .status-toggle {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .status-toggle.to-done {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .mini-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .icon-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .icon-btn.del-confirm {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  /* 과목별 과거 기록 섹션 */
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .archive-group {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .archive-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .archive-head h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .archive-count {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--done-ink);
+    background: var(--done-bg);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .archive-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+  }
+  .archive-row:first-of-type { border-top: none; padding-top: 2px; }
+  .archive-row-title {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .archive-row-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px dashed var(--line);
+    border-radius: 18px;
+    font-size: 14px;
+  }
+
+  /* 모달 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 16, 13, 0.55);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    padding: 12px;
+  }
+  @media (min-width: 600px) {
+    .modal-backdrop { align-items: center; }
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+  .modal h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .field { margin-bottom: 12px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  .field input, .field select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14.5px;
+  }
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .modal-btns {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .btn-cancel {
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn-save {
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 11px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title-box">
+      <h1>📚 문제집 리스트</h1>
+      <div class="grade-pill">현재 기준: 초등학교 3학년 (현행 = 3학년)</div>
+    </div>
+    <button class="add-btn" id="openAddBtn">+ 문제집 추가</button>
+  </div>
+
+  <div class="summary-grid">
+    <button type="button" class="stat-card" id="cardDoing" data-quick="doing">
+      <div class="stat-label">✏️ 진행중</div>
+      <div class="stat-num doing" id="statDoing">0권</div>
+    </button>
+    <button type="button" class="stat-card" id="cardDone" data-quick="done">
+      <div class="stat-label">✅ 완료 (과거)</div>
+      <div class="stat-num done" id="statDone">0권</div>
+    </button>
+    <button type="button" class="stat-card" id="cardCur" data-quick="current">
+      <div class="stat-label">🟢 현행 (3학년)</div>
+      <div class="stat-num cur" id="statCur">0권</div>
+    </button>
+    <button type="button" class="stat-card" id="cardAhd" data-quick="ahead">
+      <div class="stat-label">🟠 선행 (4~6학년)</div>
+      <div class="stat-num ahd" id="statAhd">0권</div>
+    </button>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-tab active" data-view="all">📖 전체 문제집 보기</button>
+    <button class="view-tab" data-view="archive">🏆 과목별 과거 완료 기록</button>
+  </div>
+
+  <div class="controls" id="controlsBox">
+    <div class="chip-row" id="subjectChips"></div>
+    <div class="sub-filters">
+      <div class="seg" id="statusSeg">
+        <button data-status="all" class="active">전체</button>
+        <button data-status="doing">진행중</button>
+        <button data-status="done">완료</button>
+      </div>
+      <div class="seg" id="paceSeg">
+        <button data-pace="all" class="active">현행·선행</button>
+        <button data-pace="current">현행만</button>
+        <button data-pace="ahead">선행만</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainContent"></div>
+</div>
+
+<!-- 추가/수정 모달 -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h2 id="modalTitle">문제집 추가</h2>
+    <form id="bookForm">
+      <input type="hidden" id="editId">
+      <div class="field">
+        <label for="fTitle">문제집 이름 *</label>
+        <input id="fTitle" type="text" placeholder="예: 디딤돌 초등수학 기본+응용 3-2" required>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fSubject">과목</label>
+          <select id="fSubject">
+            <option value="국어">국어</option>
+            <option value="수학">수학</option>
+            <option value="영어">영어</option>
+            <option value="사회·과학">사회·과학</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPublisher">출판사 (선택)</label>
+          <input id="fPublisher" type="text" placeholder="예: 마더텅, 디딤돌">
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fGrade">문제집 학년/단계</label>
+          <input id="fGrade" type="text" placeholder="예: 3학년 2학기, 4학년 1학기" value="3학년">
+        </div>
+        <div class="field">
+          <label for="fPace">구분 (현행/선행)</label>
+          <select id="fPace">
+            <option value="current">현행 (3학년)</option>
+            <option value="ahead">선행 (4학년 이상)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label for="fStatus">진행 상태</label>
+          <select id="fStatus">
+            <option value="doing">진행중</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fMemo">메모 / 완료 시기</label>
+          <input id="fMemo" type="text" placeholder="예: 2단원 푸는 중 / 2026.11 완료">
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" id="closeModalBtn">취소</button>
+        <button type="submit" class="btn-save">저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  const PREFIX = 'wb_book_';
+  const SEEDED_KEY = 'wb_seeded_v1';
+  const SUBJECTS = ['전체', '국어', '수학', '영어', '사회·과학', '기타'];
+
+  const INITIAL_BOOKS = [
+    { id: 'b_1', title: '초등 분수 개념이 먼저다 3', subject: '수학', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 22 },
+    { id: 'b_2', title: '뿌리깊은 초등국어 독해력 비문학편 5단계', subject: '국어', publisher: '마더텅', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 21 },
+    { id: 'b_3', title: 'EBS 만점왕 수학 3-2', subject: '수학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 20 },
+    { id: 'b_4', title: '빠르고 편한 수학 11 (약수·나눗셈)', subject: '수학', publisher: '세빛에듀', grade: '5학년 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 19 },
+    { id: 'b_5', title: '빠작 초등국어 문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 18 },
+    { id: 'b_6', title: '왕수학 기본편 초등 4-2', subject: '수학', publisher: '에듀왕', grade: '4학년 2학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 17 },
+    { id: 'b_7', title: 'EBS 만점왕 국어 3-2', subject: '국어', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 16 },
+    { id: 'b_8', title: '주산 브레인셈 암산 8급-가', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 15 },
+    { id: 'b_9', title: '초등 국어 문법이 쓰기다 1', subject: '국어', publisher: '키출판사', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 14 },
+    { id: 'b_10', title: '하이탑 초등 과학 3-2', subject: '사회·과학', publisher: '동아출판', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 13 },
+    { id: 'b_11', title: '세 마리 토끼 잡는 독서 논술 C3', subject: '국어', publisher: 'NE능률', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 12 },
+    { id: 'b_12', title: 'EBS 만점왕 과학 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 11 },
+    { id: 'b_13', title: 'EBS 만점왕 사회 3-2', subject: '사회·과학', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 10 },
+    { id: 'b_14', title: '빠작 초등국어 비문학 독해 5단계', subject: '국어', publisher: '동아출판', grade: '5·6학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 9 },
+    { id: 'b_15', title: '주산 브레인셈 암산 9급', subject: '수학', publisher: '주산브레인셈', grade: '연산/암산', pace: 'current', status: 'doing', memo: '', updatedAt: 8 },
+    { id: 'b_16', title: '최상위 수학 S 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 7 },
+    { id: 'b_17', title: '최상위 수학 S 복습책 4-1', subject: '수학', publisher: '디딤돌', grade: '4학년 1학기', pace: 'ahead', status: 'doing', memo: '', updatedAt: 6 },
+    { id: 'b_18', title: '초등학생을 위한 교과서 위인 읽기', subject: '국어', publisher: '', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: 5 },
+    { id: 'b_19', title: '큰별쌤 최태성의 한국사 하루 한 장 2 (고려~조선 전기)', subject: '사회·과학', publisher: '', grade: '한국사', pace: 'current', status: 'doing', memo: '', updatedAt: 4 },
+    { id: 'b_20', title: '생각대로 써지는 초등 경제 논술', subject: '사회·과학', publisher: '', grade: '경제·논술', pace: 'current', status: 'doing', memo: '', updatedAt: 3 },
+    { id: 'b_21', title: '최상위 초등 3-2', subject: '수학', publisher: '디딤돌', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 2 },
+    { id: 'b_22', title: '점프 왕수학 초등 3-2', subject: '수학', publisher: '에듀왕', grade: '3학년 2학기', pace: 'current', status: 'doing', memo: '', updatedAt: 1 },
+    { id: 'b_23', title: '뿌리깊은 초등국어 독해력 문학편 4단계', subject: '국어', publisher: '마더텅', grade: '4·5학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 },
+    { id: 'b_24', title: '창의 사고력수학 팩토 3항 B', subject: '수학', publisher: '매스티안', grade: '3학년', pace: 'current', status: 'doing', memo: '', updatedAt: -1 }
+  ];
+
+  function seedIfNeeded() {
+    if (localStorage.getItem(SEEDED_KEY)) return;
+    const hasAny = Object.keys(localStorage).some(k => k.startsWith(PREFIX));
+    if (!hasAny) {
+      INITIAL_BOOKS.forEach(b => {
+        localStorage.setItem(PREFIX + b.id, JSON.stringify(b));
+      });
+    }
+    localStorage.setItem(SEEDED_KEY, '1');
+  }
+
+  function loadBooks() {
+    const list = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        try {
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && item.id) list.push(item);
+        } catch (e) {}
+      }
+    }
+    list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    return list;
+  }
+
+  function saveBook(book) {
+    localStorage.setItem(PREFIX + book.id, JSON.stringify(book));
+  }
+
+  function deleteBook(id) {
+    localStorage.removeItem(PREFIX + id);
+  }
+
+  let state = {
+    view: sessionStorage.getItem('wb_view') || 'all',
+    subject: sessionStorage.getItem('wb_subj') || '전체',
+    status: sessionStorage.getItem('wb_status') || 'all',
+    pace: sessionStorage.getItem('wb_pace') || 'all',
+    confirmDelId: null
+  };
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function render() {
+    const books = loadBooks();
+
+    const doing = books.filter(b => b.status === 'doing');
+    const done = books.filter(b => b.status === 'done');
+    document.getElementById('statDoing').textContent = doing.length + '권';
+    document.getElementById('statDone').textContent = done.length + '권';
+    document.getElementById('statCur').textContent = books.filter(b => b.pace === 'current').length + '권';
+    document.getElementById('statAhd').textContent = books.filter(b => b.pace === 'ahead').length + '권';
+
+    document.getElementById('cardDoing').classList.toggle('active', state.view === 'all' && state.status === 'doing' && state.pace === 'all');
+    document.getElementById('cardDone').classList.toggle('active', state.view === 'all' && state.status === 'done' && state.pace === 'all');
+    document.getElementById('cardCur').classList.toggle('active', state.view === 'all' && state.pace === 'current');
+    document.getElementById('cardAhd').classList.toggle('active', state.view === 'all' && state.pace === 'ahead');
+
+    document.querySelectorAll('.view-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === state.view);
+    });
+    document.getElementById('controlsBox').style.display = state.view === 'all' ? 'flex' : 'none';
+
+    const chipsEl = document.getElementById('subjectChips');
+    chipsEl.innerHTML = SUBJECTS.map(s => {
+      const cnt = s === '전체' ? books.length : books.filter(b => b.subject === s).length;
+      return `<button class="chip ${state.subject === s ? 'active' : ''}" data-subj="${esc(s)}">${esc(s)} (${cnt})</button>`;
+    }).join('');
+
+    document.querySelectorAll('#statusSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.status === state.status);
+    });
+    document.querySelectorAll('#paceSeg button').forEach(b => {
+      b.classList.toggle('active', b.dataset.pace === state.pace);
+    });
+
+    const main = document.getElementById('mainContent');
+
+    if (state.view === 'archive') {
+      const doneBooks = books.filter(b => b.status === 'done');
+      if (!doneBooks.length) {
+        main.innerHTML = '<div class="empty">아직 완료로 표시한 과거 문제집이 없어요.<br>문제집 카드에서 <b>완료로 표시</b>를 누르면 과목별로 여기에 차곡차곡 모여요!</div>';
+        return;
+      }
+      const order = ['국어', '수학', '영어', '사회·과학', '기타'];
+      const html = order.map(subj => {
+        const items = doneBooks.filter(b => b.subject === subj);
+        if (!items.length) return '';
+        return `
+          <div class="archive-group">
+            <div class="archive-head">
+              <h3>📘 ${esc(subj)}</h3>
+              <span class="archive-count">완료 ${items.length}권</span>
+            </div>
+            ${items.map(b => `
+              <div class="archive-row">
+                <div>
+                  <div class="archive-row-title">${esc(b.title)}</div>
+                  <div class="archive-row-sub">
+                    ${b.grade ? esc(b.grade) + ' · ' : ''}${b.pace === 'ahead' ? '선행' : '현행'}${b.publisher ? ' · ' + esc(b.publisher) : ''}${b.memo ? ' · ' + esc(b.memo) : ''}
+                  </div>
+                </div>
+                <button class="icon-btn" data-toggle="${esc(b.id)}">다시 진행중</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+      main.innerHTML = `<div class="archive-list">${html}</div>`;
+      return;
+    }
+
+    const filtered = books.filter(b => {
+      if (state.subject !== '전체' && b.subject !== state.subject) return false;
+      if (state.status !== 'all' && b.status !== state.status) return false;
+      if (state.pace !== 'all' && b.pace !== state.pace) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      main.innerHTML = '<div class="empty">조건에 맞는 문제집이 없어요.<br>오른쪽 위 <b>+ 문제집 추가</b> 버튼으로 새 문제집을 넣어 보세요!</div>';
+      return;
+    }
+
+    function renderBookCard(b) {
+      const isDone = b.status === 'done';
+      const isDelConfirm = state.confirmDelId === b.id;
+      return `
+        <div class="book-card ${isDone ? 'is-done' : ''}">
+          <div class="book-top">
+            <div class="badges">
+              <span class="badge b-subj">${esc(b.subject)}</span>
+              <span class="badge ${b.pace === 'ahead' ? 'b-ahd' : 'b-cur'}">${b.pace === 'ahead' ? '선행' : '현행'}</span>
+              <span class="badge ${isDone ? 'b-done' : 'b-doing'}">${isDone ? '✅ 완료' : '✏️ 진행중'}</span>
+              ${b.grade ? `<span class="badge b-grade">${esc(b.grade)}</span>` : ''}
+            </div>
+          </div>
+          <h3 class="book-title">${esc(b.title)}</h3>
+          <div class="book-meta">
+            ${b.publisher ? esc(b.publisher) : '출판사 미입력'}${b.memo ? ' · ' + esc(b.memo) : ''}
+          </div>
+          <div class="book-actions">
+            <button class="status-toggle ${isDone ? '' : 'to-done'}" data-toggle="${esc(b.id)}">
+              ${isDone ? '진행중으로 돌리기' : '✅ 완료로 표시'}
+            </button>
+            <div class="mini-btns">
+              <button class="icon-btn" data-edit="${esc(b.id)}">수정</button>
+              <button class="icon-btn ${isDelConfirm ? 'del-confirm' : ''}" data-del="${esc(b.id)}">
+                ${isDelConfirm ? '정말 삭제' : '삭제'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const subjOrder = ['국어', '수학', '영어', '사회·과학', '기타'];
+    const subjIcons = { '국어': '📖', '수학': '📐', '영어': '🔤', '사회·과학': '🔬', '기타': '🗂️' };
+    const groupsToRender = state.subject === '전체'
+      ? subjOrder.filter(s => filtered.some(b => b.subject === s))
+      : [state.subject];
+
+    main.innerHTML = groupsToRender.map(subj => {
+      const items = filtered.filter(b => b.subject === subj);
+      const curCnt = items.filter(b => b.pace === 'current').length;
+      const ahdCnt = items.filter(b => b.pace === 'ahead').length;
+      return `
+        <div class="subj-group">
+          <div class="subj-group-head">
+            <span class="subj-group-title">${subjIcons[subj] || '📘'} ${esc(subj)}</span>
+            <span class="subj-group-cnt">총 ${items.length}권 · 현행 ${curCnt} · 선행 ${ahdCnt}</span>
+          </div>
+          <div class="book-grid">${items.map(renderBookCard).join('')}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 상단 요약 카드 클릭 → 바로 필터 전환 (다시 누르면 전체로 복귀)
+  document.querySelectorAll('[data-quick]').forEach(card => {
+    card.addEventListener('click', () => {
+      const q = card.dataset.quick;
+      state.view = 'all';
+      sessionStorage.setItem('wb_view', 'all');
+      if (q === 'doing' || q === 'done') {
+        state.status = state.status === q ? 'all' : q;
+        sessionStorage.setItem('wb_status', state.status);
+      } else if (q === 'current' || q === 'ahead') {
+        state.pace = state.pace === q ? 'all' : q;
+        sessionStorage.setItem('wb_pace', state.pace);
+      }
+      state.confirmDelId = null;
+      render();
+    });
+  });
+
+  // 이벤트
+  document.querySelectorAll('.view-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      sessionStorage.setItem('wb_view', state.view);
+      state.confirmDelId = null;
+      render();
+    });
+  });
+
+  document.getElementById('subjectChips').addEventListener('click', e => {
+    const btn = e.target.closest('[data-subj]');
+    if (!btn) return;
+    state.subject = btn.dataset.subj;
+    sessionStorage.setItem('wb_subj', state.subject);
+    state.confirmDelId = null;
+    render();
+  });
+
+  document.getElementById('statusSeg').addEventListener('click', e => {
+    const btn = e.target.closest('[data-status]');
+    if (!btn) return;
+    state.status = btn.dataset.status;
+    sessionStorage.setItem('wb_status', state.status);
+    state.confirmDelId = null;
+    render();
+  });
+
+  document.getElementById('paceSeg').addEventListener('click', e => {
+    const btn = e.target.closest('[data-pace]');
+    if (!btn) return;
+    state.pace = btn.dataset.pace;
+    sessionStorage.setItem('wb_pace', state.pace);
+    state.confirmDelId = null;
+    render();
+  });
+
+  document.getElementById('mainContent').addEventListener('click', e => {
+    const toggleBtn = e.target.closest('[data-toggle]');
+    if (toggleBtn) {
+      const id = toggleBtn.dataset.toggle;
+      const raw = localStorage.getItem(PREFIX + id);
+      if (raw) {
+        const book = JSON.parse(raw);
+        book.status = book.status === 'done' ? 'doing' : 'done';
+        book.updatedAt = Date.now();
+        saveBook(book);
+        state.confirmDelId = null;
+        render();
+      }
+      return;
+    }
+
+    const editBtn = e.target.closest('[data-edit]');
+    if (editBtn) {
+      const id = editBtn.dataset.edit;
+      const raw = localStorage.getItem(PREFIX + id);
+      if (raw) openModal(JSON.parse(raw));
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-del]');
+    if (delBtn) {
+      const id = delBtn.dataset.del;
+      if (state.confirmDelId === id) {
+        deleteBook(id);
+        state.confirmDelId = null;
+      } else {
+        state.confirmDelId = id;
+      }
+      render();
+    }
+  });
+
+  // 모달
+  const backdrop = document.getElementById('modalBackdrop');
+  const form = document.getElementById('bookForm');
+
+  function openModal(book) {
+    document.getElementById('modalTitle').textContent = book ? '문제집 수정' : '새 문제집 추가';
+    document.getElementById('editId').value = book ? book.id : '';
+    document.getElementById('fTitle').value = book ? book.title : '';
+    document.getElementById('fSubject').value = book ? book.subject : '수학';
+    document.getElementById('fPublisher').value = book ? (book.publisher || '') : '';
+    document.getElementById('fGrade').value = book ? (book.grade || '3학년') : '3학년';
+    document.getElementById('fPace').value = book ? book.pace : 'current';
+    document.getElementById('fStatus').value = book ? book.status : 'doing';
+    document.getElementById('fMemo').value = book ? (book.memo || '') : '';
+    backdrop.classList.add('open');
+  }
+
+  document.getElementById('openAddBtn').addEventListener('click', () => openModal(null));
+  document.getElementById('closeModalBtn').addEventListener('click', () => backdrop.classList.remove('open'));
+  backdrop.addEventListener('click', e => {
+    if (e.target === backdrop) backdrop.classList.remove('open');
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const editId = document.getElementById('editId').value.trim();
+    const id = editId || ('b_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+    const book = {
+      id,
+      title: document.getElementById('fTitle').value.trim(),
+      subject: document.getElementById('fSubject').value,
+      publisher: document.getElementById('fPublisher').value.trim(),
+      grade: document.getElementById('fGrade').value.trim() || '3학년',
+      pace: document.getElementById('fPace').value,
+      status: document.getElementById('fStatus').value,
+      memo: document.getElementById('fMemo').value.trim(),
+      updatedAt: Date.now()
+    };
+    if (!book.title) return;
+    saveBook(book);
+    backdrop.classList.remove('open');
+    render();
+  });
+
+  seedIfNeeded();
+  render();
+})();
+</script>
+</body>
+</html>
