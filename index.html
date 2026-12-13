@@ -1416,11 +1416,16 @@ body{
     <p class="eyebrow">OUR FAMILY QUEST</p>
     <h1>나연이 가빈이네<br>가족 대시보드</h1>
     <p class="sub">태블릿과 아이패드에서 같은 계정으로 로그인하면<br>가족 기록이 함께 보여요 ✨</p>
-    <div class="auth-field"><label for="email">이메일</label><input id="email" type="email" autocomplete="email" placeholder="family@example.com"></div>
-    <div class="auth-field"><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" placeholder="6자 이상"></div>
+    <form id="loginForm" onsubmit="return false;" autocomplete="on">
+    <div class="auth-field"><label for="email">이메일</label><input id="email" name="email" type="email" autocomplete="username" placeholder="family@example.com"></div>
+    <div class="auth-field"><label for="password">비밀번호</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="6자 이상"></div>
     <div class="login-actions">
-      <button class="btn primary" id="loginBtn">로그인</button>
-      <button class="btn" id="signupBtn">새 계정 만들기</button>
+      <button type="submit" class="btn primary" id="loginBtn">로그인</button>
+      <button type="button" class="btn" id="signupBtn">새 계정 만들기</button>
+    </div>
+    </form>
+    <div style="text-align:center;margin-top:8px">
+      <button type="button" id="resetPwBtn" style="background:none;border:0;color:var(--ink-2);font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 8px">🔑 비밀번호를 잊으셨나요? (재설정 메일 보내기)</button>
     </div>
     <p id="authMessage">처음에는 새 계정을 만들고, 다른 기기에서는 같은 계정으로 로그인하세요.</p>
   </div>
@@ -1842,7 +1847,7 @@ body{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, setPersistence, browserLocalPersistence, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, onSnapshot, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -5600,6 +5605,27 @@ $('signupBtn').addEventListener('click', async () => {
     msg.textContent = authError(e);
   }
 });
+if ($('resetPwBtn')) {
+  $('resetPwBtn').addEventListener('click', async () => {
+    const msg = $('authMessage');
+    const mail = ($('email').value || '').trim();
+    if (!mail) {
+      msg.className = 'err';
+      msg.textContent = '먼저 위 이메일 칸에 가입한 이메일을 입력해 주세요!';
+      $('email').focus();
+      return;
+    }
+    try {
+      msg.className = '';
+      msg.textContent = '비밀번호 재설정 메일 보내는 중…';
+      await sendPasswordResetEmail(auth, mail);
+      msg.textContent = '📧 ' + mail + ' 로 비밀번호 재설정 메일을 보냈어요! 메일함(스팸함 포함)에서 링크를 눌러 새 비밀번호를 정해 주세요.';
+    } catch (e) {
+      msg.className = 'err';
+      msg.textContent = authError(e);
+    }
+  });
+}
 $('logoutBtn').addEventListener('click', () => signOut(auth));
 
 onAuthStateChanged(auth, user => {
