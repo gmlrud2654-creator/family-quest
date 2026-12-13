@@ -756,8 +756,9 @@
     { id: 'gb_19', title: '상위권 수학 960 B단계 (121~180)', subject: '수학', publisher: '시매쓰출판', grade: '초2 과정', pace: 'ahead', status: 'doing', memo: '', updatedAt: 4 }
   ];
 
+  const urlChild = new URLSearchParams(location.search).get('child');
   let state = {
-    child: sessionStorage.getItem('wb_active_child') || 'nayeon',
+    child: (urlChild === 'gabin' || urlChild === 'nayeon') ? urlChild : (sessionStorage.getItem('wb_active_child') || 'nayeon'),
     view: sessionStorage.getItem('wb_view') || 'all',
     subject: sessionStorage.getItem('wb_subj') || '전체',
     status: sessionStorage.getItem('wb_status') || 'all',
