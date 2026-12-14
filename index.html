@@ -2902,12 +2902,23 @@ function renderMemos(child) {
   const box = document.querySelector('[data-memos="' + child + '"]');
   if (!box) return;
   const list = memosFor(selectedDate, child);
+  const isFuture = selectedDate > todayKey();
   const dateEl = document.querySelector('[data-memo-date="' + child + '"]');
   if (dateEl) dateEl.textContent = selectedDate === todayKey() ? '오늘' : dateShort(selectedDate);
   const countEl = document.querySelector('[data-memo-count="' + child + '"]');
   if (countEl) {
     countEl.textContent = list.length + '개 · +' + fmt(list.reduce((n, m) => n + (Number(m.points) || 0), 0)) + 'P';
   }
+  const inp = document.querySelector('[data-memo-input="' + child + '"]');
+  const sel = document.querySelector('[data-memo-points="' + child + '"]');
+  const btn = document.querySelector('[data-memo-btn="' + child + '"]');
+  if (inp) {
+    if (!inp.dataset.origPlaceholder) inp.dataset.origPlaceholder = inp.placeholder || '';
+    inp.disabled = isFuture;
+    inp.placeholder = isFuture ? '오늘 이후 날짜에는 적립할 수 없어요' : inp.dataset.origPlaceholder;
+  }
+  if (sel) sel.disabled = isFuture;
+  if (btn) btn.disabled = isFuture;
   box.innerHTML = list.length ? list.map(m =>
     '<div class="memo">' +
       '<span class="memo-ico" aria-hidden="true">✏️</span>' +
@@ -2915,7 +2926,7 @@ function renderMemos(child) {
       '<span class="memo-pts">+' + fmt(m.points) + 'P</span>' +
       '<button class="icon-btn" data-memo-del="' + esc(m.id) + '" data-memo-child="' + child + '" aria-label="기록 지우기">✕</button>' +
     '</div>'
-  ).join('') : '<p class="empty" style="padding:2px 0 4px">한 일을 메모하면 포인트가 쌓여요 ✏️</p>';
+  ).join('') : '<p class="empty" style="padding:2px 0 4px">' + (isFuture ? '미래 날짜에는 새로 입력할 수 없어요 📅' : '한 일을 메모하면 포인트가 쌓여요 ✏️') + '</p>';
 }
 function renderMemosAll() { CHILDREN.forEach(renderMemos); }
 
@@ -4843,8 +4854,12 @@ async function addBonus(child) {
   toast('🎁 ' + name + ' +' + points + 'P 추가!', 'good');
 }
 
-/* 아이가 스스로 적는 '내가 한 일' 메모 (관리자 잠금 없이 가능) */
+/* 아이가 스스로 적는 '내가 한 일' 메모 (관리자 잠금 없이 가능, 오늘 이후 미래 날짜는 차단) */
 function addMemo(child) {
+  if (selectedDate > todayKey()) {
+    toast('미래 날짜에는 적립·입력할 수 없어요 📅 오늘(' + dateShort(todayKey()) + ')을 선택해 주세요', 'warn');
+    return;
+  }
   const input = document.querySelector('[data-memo-input="' + child + '"]');
   if (!input) return;
   const sel = document.querySelector('[data-memo-points="' + child + '"]');
