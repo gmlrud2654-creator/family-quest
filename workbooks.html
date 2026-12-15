@@ -777,7 +777,8 @@
     { id: 'b_31', title: 'Oxford Discover 2 Workbook (2nd edition)', subject: '영어', publisher: 'Oxford', grade: '3학년 · Reina', pace: 'current', status: 'doing', memo: '', updatedAt: 0 },
     { id: 'b_27', title: 'Bricks Vocabulary 1500', subject: '영어', publisher: 'Bricks', grade: '3학년 · Reina', pace: 'current', status: 'doing', memo: 'linked to Bricks Reading 50-100', updatedAt: 0 },
     { id: 'b_28', title: '추론·비판 독해의 힘 1권', subject: '국어', publisher: '길벗스쿨', grade: '3·4학년', pace: 'current', status: 'done', memo: '', updatedAt: 0 },
-    { id: 'b_29', title: '추론·비판 독해의 힘 2권', subject: '국어', publisher: '길벗스쿨', grade: '4·5학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 }
+    { id: 'b_29', title: '추론·비판 독해의 힘 2권', subject: '국어', publisher: '길벗스쿨', grade: '4·5학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 },
+    { id: 'b_32', title: '초등 국어 문법이 쓰기다 2', subject: '국어', publisher: '키출판사', grade: '5·6학년 · 예비 중학', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 }
   ];
 
   const GABIN_BOOKS = [
@@ -818,7 +819,7 @@
     return state.child === 'gabin' ? 'wb_gb_book_' : 'wb_ny_book_';
   }
   function getSeededKey() {
-    return state.child === 'gabin' ? 'wb_seeded_gb_v3' : 'wb_seeded_ny_v3';
+    return state.child === 'gabin' ? 'wb_seeded_gb_v3' : 'wb_seeded_ny_v4';
   }
   function getInitialList() {
     return state.child === 'gabin' ? GABIN_BOOKS : NAYEON_BOOKS;
