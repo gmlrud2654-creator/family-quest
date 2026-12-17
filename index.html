@@ -5725,6 +5725,14 @@ onAuthStateChanged(auth, user => {
   function syncBookCompletionPoints() {
     if (!serverLoaded || !uid) return;
     try {
+      if (!localStorage.getItem('fq_b33_auto_queued_v1')) {
+        localStorage.setItem('fq_b33_auto_queued_v1', '1');
+        const q = JSON.parse(localStorage.getItem('fq_pending_book_points') || '[]');
+        if (!q.some(x => x && x.bookId === 'b_33')) {
+          q.push({ child: 'nayeon', bookId: 'b_33', title: '상위권의 기준 최상위 수학 S 초등 4-1', date: '2026-12-17', ts: Date.now() });
+          localStorage.setItem('fq_pending_book_points', JSON.stringify(q));
+        }
+      }
       const raw = localStorage.getItem('fq_pending_book_points');
       if (!raw) return;
       const pendingList = JSON.parse(raw);
