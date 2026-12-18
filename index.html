@@ -6008,22 +6008,30 @@ renderAll();
   const audio = document.getElementById('xmasAudio');
   const bgmBtn = document.getElementById('bgmBtn');
   if (audio && bgmBtn) {
-    const tracks = [
+    function isXmasAutoplayPeriod() {
+      const now = new Date();
+      return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() <= 25;
+    }
+    const carolTracks = [
+      'xmas-carol-1.mp3?v=1',
+      'xmas-carol-2.mp3?v=1',
+      'xmas-carol-3.mp3?v=1',
+      'xmas-carol-4.mp3?v=1',
+      'xmas-carol-5.mp3?v=1'
+    ];
+    const studyTracks = [
       'xmas-study.mp3?v=2',
       'xmas-study-2.mp3?v=2',
       'xmas-study-3.mp3?v=2',
       'xmas-study-4.mp3?v=2',
       'xmas-study-5.mp3?v=2'
     ];
+    const tracks = isXmasAutoplayPeriod() ? carolTracks : studyTracks;
     let trackIdx = 0;
-    audio.volume = 0.45;
+    audio.volume = 0.35;
     audio.src = tracks[0];
     let playing = false;
     let userToggled = false;
-    function isXmasAutoplayPeriod() {
-      const now = new Date();
-      return now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() <= 25;
-    }
     function syncBgmUi() {
       const label = isXmasAutoplayPeriod() ? '🎄 크리스마스 음악' : '🎵 공부 음악';
       bgmBtn.classList.toggle('bgm-on', playing);
