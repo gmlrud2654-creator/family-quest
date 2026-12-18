@@ -2349,6 +2349,11 @@ function totalEarned(child) {
     (r.bonuses || []).forEach(e => { sum += Number(e.points) || 0; });
     (r.selfMemos || []).forEach(e => { sum += Number(e.points) || 0; });
   });
+  const ac = (data.allClear && data.allClear[child]) || {};
+  Object.keys(ac).forEach(date => {
+    const v = ac[date];
+    if (typeof v === 'number' && v > 0) sum += v;
+  });
   sum += manualTotal(child);
   return sum;
 }
@@ -4244,7 +4249,8 @@ function ledgerEntries() {
     });
     const ac = (data.allClear && data.allClear[child]) || {};
     Object.keys(ac).forEach(date => {
-      if (ac[date]) add(date, child, '🌟', '올클리어!', 0, 4);
+      const v = ac[date];
+      if (v) add(date, child, '🌟', '올클리어!', typeof v === 'number' && v > 0 ? v : 0, 4);
     });
     (data.manualPoints || []).forEach(p => {
       if (p.child !== child) return;
@@ -4814,12 +4820,13 @@ function markAllClear(child) {
   if (!data.allClear[child]) data.allClear[child] = {};
   if (data.allClear[child][todayKey()]) return;
   const before = dexCount(child);
-  data.allClear[child][todayKey()] = true;
+  data.allClear[child][todayKey()] = 50;
   renderChild(child);
+  save();
   const after = dexCount(child);
-  if (after >= DEX.length && before < DEX.length) toast('🎉 도감 완성! 새 캐릭터가 열렸어요! 🐢 🐶', 'good');
-  else if (after > before) toast('🎉 올클리어! 도감 친구가 새로 왔어요 🍀', 'good');
-  else toast('🎉 ' + CHILD[child].name + ' 오늘 퀘스트 올클리어!', 'good');
+  if (after >= DEX.length && before < DEX.length) toast('🎉 올클리어 +50P! 도감 완성! 새 캐릭터가 열렸어요! 🐢 🐶', 'good');
+  else if (after > before) toast('🎉 올클리어 +50P! 도감 친구가 새로 왔어요 🍀', 'good');
+  else toast('🎉 ' + CHILD[child].name + ' 오늘 퀘스트 올클리어! 보너스 +50P!', 'good');
 }
 
 async function addQuest(child) {
@@ -5724,6 +5731,17 @@ onAuthStateChanged(auth, user => {
   /* 📚 문제집 리스트에서 완료한 문제집 자동 +500P 적립 처리 (대시보드와 안전하게 동기화) */
   function syncBookCompletionPoints() {
     if (!serverLoaded || !uid) return;
+    let upgradedAllClear = false;
+    CHILDREN.forEach(c => {
+      if (data.allClear && data.allClear[c] && data.allClear[c]['2026-12-18'] === true) {
+        data.allClear[c]['2026-12-18'] = 50;
+        upgradedAllClear = true;
+      }
+    });
+    if (upgradedAllClear) {
+      renderAll();
+      save();
+    }
     try {
       if (!localStorage.getItem('fq_b33_auto_queued_v1')) {
         localStorage.setItem('fq_b33_auto_queued_v1', '1');
