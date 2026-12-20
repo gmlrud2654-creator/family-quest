@@ -779,7 +779,8 @@
     { id: 'b_28', title: '추론·비판 독해의 힘 1권', subject: '국어', publisher: '길벗스쿨', grade: '3·4학년', pace: 'current', status: 'done', memo: '', updatedAt: 0 },
     { id: 'b_29', title: '추론·비판 독해의 힘 2권', subject: '국어', publisher: '길벗스쿨', grade: '4·5학년', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 },
     { id: 'b_32', title: '초등 국어 문법이 쓰기다 2', subject: '국어', publisher: '키출판사', grade: '5·6학년 · 예비 중학', pace: 'ahead', status: 'doing', memo: '', updatedAt: 0 },
-    { id: 'b_33', title: '상위권의 기준 최상위 수학 S 초등 4-1', subject: '수학', publisher: '디딤돌', grade: '4학년 1학기', pace: 'ahead', status: 'done', pointGiven: true, memo: '12/17 끝', updatedAt: 0 }
+    { id: 'b_33', title: '상위권의 기준 최상위 수학 S 초등 4-1', subject: '수학', publisher: '디딤돌', grade: '4학년 1학기', pace: 'ahead', status: 'done', pointGiven: true, memo: '12/17 끝', updatedAt: 0 },
+    { id: 'b_34', title: 'EBS 만점왕 알파북 쓰기편 3-2', subject: '국어', publisher: 'EBS', grade: '3학년 2학기', pace: 'current', status: 'done', pointGiven: true, memo: '12/20 끝 (+50P)', updatedAt: 0 }
   ];
 
   const GABIN_BOOKS = [
@@ -822,7 +823,7 @@
     return state.child === 'gabin' ? 'wb_gb_book_' : 'wb_ny_book_';
   }
   function getSeededKey() {
-    return state.child === 'gabin' ? 'wb_seeded_gb_v5' : 'wb_seeded_ny_v5';
+    return state.child === 'gabin' ? 'wb_seeded_gb_v5' : 'wb_seeded_ny_v6';
   }
   function getInitialList() {
     return state.child === 'gabin' ? GABIN_BOOKS : NAYEON_BOOKS;

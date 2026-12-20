@@ -5730,6 +5730,14 @@ onAuthStateChanged(auth, user => {
           localStorage.setItem('fq_pending_book_points', JSON.stringify(q));
         }
       }
+      if (!localStorage.getItem('fq_b34_auto_queued_v1')) {
+        localStorage.setItem('fq_b34_auto_queued_v1', '1');
+        const q = JSON.parse(localStorage.getItem('fq_pending_book_points') || '[]');
+        if (!q.some(x => x && x.bookId === 'b_34')) {
+          q.push({ child: 'nayeon', bookId: 'b_34', title: 'EBS 만점왕 알파북 쓰기편 3-2', date: '2026-12-20', points: 50, ts: Date.now() });
+          localStorage.setItem('fq_pending_book_points', JSON.stringify(q));
+        }
+      }
       const raw = localStorage.getItem('fq_pending_book_points');
       if (!raw) return;
       const pendingList = JSON.parse(raw);
@@ -5747,14 +5755,15 @@ onAuthStateChanged(auth, user => {
         const already = rec.selfMemos.some(m => m && m.text && m.text.includes(memoTag));
         if (!already) {
           const shortTitle = String(item.title || '문제집').slice(0, 32);
+          const pts = Number.isFinite(Number(item.points)) && Number(item.points) > 0 ? Number(item.points) : 500;
           rec.selfMemos.push({
             id: newId('s'),
             text: `📚 ${shortTitle} 완료 ${memoTag}`,
-            points: 500,
+            points: pts,
             createdAt: item.ts || Date.now()
           });
           changed = true;
-          toast(`📚 ${CHILD[child].name} '${shortTitle}' 완료 +500P 적립!`, 'good');
+          toast(`📚 ${CHILD[child].name} '${shortTitle}' 완료 +${pts}P 적립!`, 'good');
         }
         processed.push(item);
       });
