@@ -5722,6 +5722,14 @@ onAuthStateChanged(auth, user => {
           localStorage.setItem('fq_pending_book_points', JSON.stringify(q));
         }
       }
+      if (!localStorage.getItem('fq_gb23_auto_queued_v1')) {
+        localStorage.setItem('fq_gb23_auto_queued_v1', '1');
+        const q = JSON.parse(localStorage.getItem('fq_pending_book_points') || '[]');
+        if (!q.some(x => x && x.bookId === 'gb_23')) {
+          q.push({ child: 'gabin', bookId: 'gb_23', title: '디딤돌 실력 보강 자료집 2-1', date: '2026-12-20', ts: Date.now() });
+          localStorage.setItem('fq_pending_book_points', JSON.stringify(q));
+        }
+      }
       const raw = localStorage.getItem('fq_pending_book_points');
       if (!raw) return;
       const pendingList = JSON.parse(raw);
