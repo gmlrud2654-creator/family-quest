@@ -2345,7 +2345,8 @@ function giftTotal(child) {
   return sum;
 }
 function balance(child) {
-  return Math.max(0, totalEarned(child) - totalSpent(child) + giftTotal(child));
+  /* 벌점·차감으로 점수가 깎여도 0에서 막지 않고 마이너스(-50P 등)로 그대로 보여 줘요 */
+  return totalEarned(child) - totalSpent(child) + giftTotal(child);
 }
 /* ⭐ 레벨: 레벨이 올라갈수록 다음 레벨에 필요한 포인트가 늘어나요
    Lv.1→2 200P · Lv.2→3 300P · Lv.3→4 400P · Lv.4→5 500P … (한 단계마다 100P씩 더 필요) */
